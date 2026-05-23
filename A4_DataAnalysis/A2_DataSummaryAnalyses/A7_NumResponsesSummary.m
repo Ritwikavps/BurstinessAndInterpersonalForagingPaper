@@ -26,6 +26,8 @@ for i = 1:numel(StrForPaths) %i indexes the data type
         CurrFileName = strcat('CurrPrevStSize_',StrForFiles{i},ResponseType{j},'IviOnly.csv'); %get file names
         CurrTab = readtable(CurrFileName); %read file
 
+        CurrTab = CurrTab(ismember(CurrTab.AgeMonths,[3 6 9 18]),:); %only keep data from 3,6,9,18 mos
+
         NumIVIs(i,j) = numel(CurrTab.CurrIVI); %get number of IVIs for that combo of data type and response type
         for k = 1:numel(RespVars) %go through response windows (indexed by k)
             CurrRespVar = CurrTab.(RespVars{k}); %read in response variable
