@@ -1,11 +1,8 @@
 clear; clc
 
 %Ritwika VPS, Jan 2025
-% This script takes the recording day level burstiness measure tables and the rec level previous IEI correlation tables and estimates the Pearson's correlation (at the age group 
-% level) for the LENA daylong data and the validation data. We choose to split both the Lday and validation data at the age level to be able to compute Pearson's correlation 
-% coeffs without having to account for repeated measures (i.e., data from the same infant at diff ages). NOTE that the LENA daylong burstiness table has ages other than 3, 6, 9, 
-% and 18 months, which we will filter out for.
-
+% This script takes the recording day level burstiness measure tables and plots box plots summarising burstiness measures for the LENA daylong data (separated by age
+% block; 3, 6, 9, and 18 months) and the validation data (not separated by age block), for CHNSP and AN vocs.
 %-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 %PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
 DataPath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries/';
