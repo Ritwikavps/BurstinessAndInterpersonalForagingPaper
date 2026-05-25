@@ -1,4 +1,4 @@
-This directory contains code written to generate most of the figures presented in the Burstiness paper (some figures are generated using scripts in `A2_DataSummaryAnalyses`. The `README` in the relevant directory highlights these instances).
+This directory contains code written to generate most of the figures presented in the Burstiness paper (some figures are generated using scripts in `A2_DataSummaryAnalyses`. The `README` in the relevant directory highlights these instances). Executable scripts with the prefix `SI_Rev` were written to generate additional plots in response to reviewer comments on the Burstiness paper.
 
 `Fig1_MainTxt_AndAssociatedSIFigs.m` generates the non-schematic portions of Fig. 1 in the main text (Fig. 2 in the pre-print) + Supplementary Figs. S23-S26.
 
@@ -23,5 +23,13 @@ This directory contains code written to generate most of the figures presented i
 `SI_IEiAndDurDistPlots_LENA.m` generates supplementary figures S9, S11, S13, and S15. Requires `GetUttDurations.m`.
 
 `SI_IEiAndDurDistPlots_ValData.m` generates supplementary figures S10, S12, S14, and S16. Requires `GetUttDurations.m`.
+
+`SI_Rev_BurstinessPlots.m` generates supplementary figures 
+
+`SI_Rev_HierarchicalClusteringDemoPlots.m` generates supplementary figures
+
+`SI_Rev_Prev2IEICtrlFigs.m` generates supplementary figures
+
+`SI_Rev_RespEffFigs_Prev1vs2IEI.m` generates supplementary figures
 
 For more specific details, please read comments about paths and other notes in the files before executing them.
