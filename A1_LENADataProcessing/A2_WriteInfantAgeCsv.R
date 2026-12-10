@@ -1,18 +1,16 @@
-#Ritwika VPS, Oct 2023
+#RV, Oct 2023
 #This script parses .its files and saves infant age details in a .csv file (this is a far less clunky implementation of code of the sameconcept that uses a combo of 
 #Bash, Perl, and MATLAB)
 
-library(pracma); library(sjmisc); library(tidyverse) #Load required libraries
+library(pracma); library(sjmisc); library(tidyverse); library(this.path); #Load required libraries
 
-################################################################################################################################################################################################################################
-#CHANGE PATHS ACCORDINGLY
 #Source all user-defined functions
-source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A1_LENADataProcessing/ItsParsingFnsForInfantAge.R')
-BasePath <- '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/' 
-setwd(str_c(BasePath,'LENAData/A1_ItsFiles/')) #Set working directory
-ItsFileTab <- read_csv(str_c(BasePath,'MetadataFiles/ItsFileDetailsShareable.csv')) #Read metadata file
-OpFileName <- str_c(BasePath,'MetadataFiles/MetadataInfAgeAndID.csv') #Get output file name
-################################################################################################################################################################################################################################
+source(this.path::here('ItsParsingFnsForInfantAge.R'))
+
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
+setwd(str_c(BaseDataPath,'LENAData/A1_ItsFiles/')) #Set working directory
+ItsFileTab <- read_csv(str_c(BaseDataPath,'MetadataFiles/ItsFileDetailsShareable.csv')) #Read metadata file
+OpFileName <- str_c(BaseDataPath,'MetadataFiles/MetadataInfAgeAndID.csv') #Get output file name
 
 CurrPath <- getwd() #Get current path
 ItsDir <- dir(CurrPath, pattern = ".its") #dir .eaf files
@@ -25,3 +23,4 @@ for (i in 1:numel(ItsDir)) { #Go through files dir-d
 }
 
 AgeTbl <- tibble(FNRoot,InfantID,InfantAge); write_csv(AgeTbl,OpFileName) #Make and write output table
+

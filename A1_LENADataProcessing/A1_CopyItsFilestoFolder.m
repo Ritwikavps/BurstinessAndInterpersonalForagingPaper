@@ -1,23 +1,21 @@
 clear; clc
 
-%Ritwika VPS, UC Merced, UCLA Comm; Feb2021
+%auth: RV, Feb2021
 %This script goes into the IVFCR folder, goes into all folders that have LENA data, copy all .its in all folders into a new folder so pre-processing can be done
 
 %Edited: March 2022: changes made to go to IVFCR Study Renamed folder and get the more complete corpus of .its files from there. Also makes two .csv files: one with filenames and infant ID; 
 % and the other with renamed and old file names + infant ID. 
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 %SOME NOTES:
     %-If you don't have all your .its files in a single folder, this is the first script you schould run. YOU WILL NOT NEED THIS IF YOUR DATA IS ALREADY ORGANISED INTO A FOLDER OF
       %.its FILES 
     %-As of April 2021, there is a NOT_IVFCR folder in LENA_Exports (not named as such in the renamed folder). I have coded in not including the .its files for this directory. If there are
       %other .its files you would like to not include, please delete them manually after copying, or adapt this script accordingly
   
-%CHANGE ALL PATHS AND STRINGS ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/';%This is the base path to the destination directory 
-destinationpath = strcat(BasePath,'Data/LENAData/A1_ItsFiles/'); %Insert your destination path
-cd /Users/ritwikavps/Library/CloudStorage/Box-Box/'IVFCR Study'/LENAExports_Renamed/ %Insert your path where .its files are
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%Get paths
+[BasePath,OriginalItsDataPath,~] = GetPathsForData();
+destinationpath = strcat(BasePath,'LENAData/A1_ItsFiles/'); %Insert your destination path
+cd(OriginalItsDataPath) %go to where the .its files are stored
 
 NotIvfcrId = '941'; %specifiy which infant ID is NOT-IVFCR
 ItsDirs = dir; %All folders with LENA data are in here. Use dir to get the list of these directories
@@ -71,14 +69,12 @@ for i = 1:numel(ItsDirs) %Loop through directory list
             copyfile('*.its',destinationpath); %copy all .its files to teh destination
         end
 
-      cd /Users/ritwikavps/Library/CloudStorage/Box-Box/'IVFCR Study'/LENAExports_Renamed/ %Go back to IVFCR Coding folder so the loop can repeat  
+      cd(OriginalItsDataPath) %Go back to IVFCR Coding folder so the loop can repeat
     end
 end
 
 %Write table with files names and infant codes
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-cd(strcat(BasePath,'Data/MetadataFiles/')); %path for metadata files; CHANGE ACCORDINGLY
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+cd(strcat(BasePath,'MetadataFiles/')); %path for metadata files; 
 TablewOldFn = table(FNRoot,OldFNRoot,InfantID); writetable(TablewOldFn,'ItsFileDetailsWOldFN.csv')
 TableToShare = table(FNRoot,InfantID); writetable(TableToShare,'ItsFileDetailsShareable.csv')
 

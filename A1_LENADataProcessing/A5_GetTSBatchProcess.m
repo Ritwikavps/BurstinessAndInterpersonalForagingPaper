@@ -1,26 +1,21 @@
 clear; clc
 
-%Ritwika VPS
+%RV
 %April 2021
 %Code to 
     %-run getIndividualAudioSegments.m on each .wav file in the LENAExports folder's subfolders; 
     %-to run getAcousticsTS for all speakers, CHNSP only, and adult only for the speciifc dataset (and store them in a TS folder)
     %-to delete all the small wave files from getIndividualAudioSegments.m after each iteration so memory isn't cluttered        
 
-%--------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHANGE PATH ACCORDINGLY
-cd /Users/ritwikavps/Library/CloudStorage/Box-Box/'IVFCR Study'/LENAExports_Renamed/ %Path to .wav files
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/'; %Basepath to the project
-%--------------------------------------------------------------------------------------------------------------------------------------------------------
-
+%Get paths
+[BasePath,OriginalWavDataPath,TempWavFilePath] = GetPathsForData(); %BasePath is the working data folder for the project! 
+cd(OriginalWavDataPath) %Path to .wav files
 S = dir('*'); %Get all files and folders
 N = setdiff({S([S.isdir]).name},{'.','..'}); %Get all folders ONLY except the . and .. folders
 
 parfor i = 1:numel(N) %Go through each subfolder; parallelising for faster processing
-    %--------------------------------------------------------------------------------------------------------------------------------------------------------
-    %CHANGE PATH ACCORDINGLY
-    desiredpath = strcat('/Users/ritwikavps/Library/CloudStorage/Box-Box/IVFCR Study/LENAExports_Renamed/',N{i}); %Path to each infant's folder
-    %--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    desiredpath = strcat(OriginalWavDataPath,N{i}); %Path to each infant's folder
     cd(desiredpath) 
     newdir = dir('*.wav'); %Get all .wav files in the directory
     
@@ -37,22 +32,16 @@ parfor i = 1:numel(N) %Go through each subfolder; parallelising for faster proce
             %Buffer: Should be in seconds and will add some time to the beginning and ending of each audio segment before extracting it e.g., 0 or .3
             %speakers: An array holding the speaker types whose segments you would like to output. E.g. {'CHNSP','FAN','MAN'} for child speech-related, female adult, and male adult, "near" (loud) segments only. 
      
-        %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-        %CHNAGE PATH TO SAVE ACCORDINGLY
-        SegmentsFile = strcat(BasePath,'Data/LENAData/A2_Segments/',NameRoot,'_Segments.csv'); %To use in downstream function
-        TSfile = strcat(BasePath,'Data/LENAData/A4_TimeSeries/',NameRoot,'_TS.csv'); %To check if TS file exists
-        %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+        SegmentsFile = strcat(BasePath,'LENAData/A2_Segments/',NameRoot,'_Segments.csv'); %To use in downstream function
+        TSfile = strcat(BasePath,'LENAData/A4_TimeSeries/',NameRoot,'_TS.csv'); %To check if TS file exists
+        
         if (isfile(SegmentsFile) == 1) && (isfile(TSfile) == 0)%Continue ONLY if the corresponding segments file exists AND if the TSfile does not exist (to avoid repeating computations)
            
             [i j] 
 
             bigWavFile = strcat(desiredpath,'/',newdir(j).name);
-            %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-            %CHANGE PATH ACCORDINGLY;
             %Note that this is a directory I explicitly created to dyump the temp files into, so you'll have to do something similar
-            OutFileBase = strcat('/Users/ritwikavps/Downloads/TempWavFiles/',NameRoot); 
-            %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+            OutFileBase = strcat(TempWavFilePath,NameRoot); 
             buffer = 0; %0 is the buffer value we want
             speakers = {'CHNSP','CHNNSP','FAN','MAN'}; %These are the speaker types we want
             getIndividualAudioSegments(SegmentsFile,bigWavFile,OutFileBase,buffer,speakers);
@@ -64,20 +53,14 @@ parfor i = 1:numel(N) %Go through each subfolder; parallelising for faster proce
                 %wavfilebase: The name base for the .wav file segments
                 %outFile: The path and name of the output file where you want the time series to be written
             wavfilebase = NameRoot;
-            %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-            %CHANGE PATHS ACCODINGLY
-            wavFileDir = '/Users/ritwikavps/Downloads/TempWavFiles/';
-            outFile = strcat(BasePath,'Data/LENAData/TempTS/',NameRoot,'_TS.csv'); 
+            wavFileDir = TempWavFilePath;
+            outFile = strcat(BasePath,'LENAData/TempTS/',NameRoot,'_TS.csv'); 
             %Note that TempTS is a directory I created to temporarily store the time series file before moving to the final time series folder
-            %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
             speakers = {'CHNSP','CHNNSP','FAN','MAN'};
             getAcousticsTS(SegmentsFile,wavFileDir,wavfilebase,outFile,speakers);
 
-            %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-            %CHANGE PATH ACCORDINGLY
-            movefile(outFile,strcat(BasePath,'Data/LENAData/A4_TimeSeries'));
-            which_dir = '/Users/ritwikavps/Downloads/TempWavFiles'; %delete all the small wavefiles created; 
-            %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+            movefile(outFile,strcat(BasePath,'LENAData/A4_TimeSeries'));
+            which_dir = TempWavFilePath; %delete all the small wavefiles created; 
             filestr = strcat(which_dir,'/',NameRoot,'*.wav');
             dinfo = dir(filestr); %Get all contents for the specific file name root
             dinfo([dinfo.isdir]) = [];   %Skip directories

@@ -1,17 +1,16 @@
 clear; clc
 
-%Ritwika VPS; Feb 2022
-%UCLA, Dpmt of Comm
+%RV; Feb 2022
+%UCLA
 
 %Code to account for recorder pause times in acoustics time series (LENA data)
 
-%-------------------------------------------------------------------------------------------------------------------------------------------------------
-%get relevant paths; PLEASE CHANGE ACCORDINGLY; below, path for acoustics time series and pause times
-TSpath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/LENAData/A4_TimeSeries';
-PausePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/LENAData/A3_PauseTimes';
+%get relevant paths: paths for acoustics time series and pause times
+[BasePath,~,~] = GetPathsForData();
+TSpath = strcat(BasePath,'LENAData/A4_TimeSeries');
+PausePath = strcat(BasePath,'LENAData/A3_PauseTimes');
 %get destination path
-destinationpath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/LENAData/A5_TimeSeriesWPauses/';
-%-------------------------------------------------------------------------------------------------------------------------------------------------------
+destinationpath = strcat(BasePath,'LENAData/A5_TimeSeriesWPauses/');
 
 %Go to time series folder and dir; and same for pause times folder
 cd(TSpath); TSdir = dir('*TS.csv');

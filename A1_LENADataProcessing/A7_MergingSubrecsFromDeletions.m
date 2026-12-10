@@ -1,26 +1,24 @@
 clear; clc
 
-%Ritwika VPS, March 2022
-%UCLA Dpmt of Comm
+%RV, March 2022
+%UCLA
 
 %This script stitches together TS + pauses from the same recording day. This is because we have recordings that are named: <File name root>_Section1, <File name root>_Section2, where 
 % these are both from the same infant on the same day.
 %In addition, the name of the orginal audi files (which contain potentially identifying info) have been removed from the wavfile column in the output files
 % from this script!.
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHANGE PATHS AND STRINGS ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/';
-destinationpath = strcat(BasePath,'Data/LENAData/A6_AcousticsTSJoinedwPauses/'); %Set destination path where tables will be written
+%Get paths
+[BasePath,~,~] = GetPathsForData(); %BasePath is the working data folder for the project! 
+destinationpath = strcat(BasePath,'LENAData/A6_AcousticsTSJoinedwPauses/'); %Set destination path where tables will be written
 
-cd(strcat(BasePath,'Data/MetadataFiles')); %cd to path with metadata files
+cd(strcat(BasePath,'MetadataFiles')); %cd to path with metadata files
 opts = detectImportOptions('MetadataInfAgeAndID.csv'); %Read in table with .its file details; make sure to read in infant code as string
 opts = setvartype(opts, 'InfantID', 'string');
 FnAgeInfantIdDetails = readtable('MetadataInfAgeAndID.csv',opts);
 
-cd(strcat(BasePath,'Data/LENAData/A5_TimeSeriesWPauses/')); %cd into folder with TS files and get all files
+cd(strcat(BasePath,'LENAData/A5_TimeSeriesWPauses/')); %cd into folder with TS files and get all files
 TSFiles = dir('*_TSwPauses.csv');
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 %Go through all files and get file roots (without section numbers, a, b, etc.)
 for i = 1:numel(TSFiles)
@@ -124,8 +122,6 @@ end
 
 FileNameRoot = U_FileNameRoot; %Get the vector of unqiue file roots AFTER stitching sub-recordings from the same infant at the same age together
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-cd(strcat(BasePath,'Data/MetadataFiles/')); %Go to metadata folder; CHANGE PATH ACCORDINGLY
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+cd(strcat(BasePath,'MetadataFiles/')); %Go to metadata folder; 
 T_Metadata = table(FileNameRoot,InfantAgeDays,InfantAgeMonth,InfantID);
 writetable(T_Metadata,'MergedTSAcousticsMetadata.csv')
