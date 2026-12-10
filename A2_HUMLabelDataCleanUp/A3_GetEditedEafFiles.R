@@ -1,4 +1,4 @@
-#Ritwika VPS
+#RV
 #June 2022
 #This script (and supporting functions) go through every .eaf file in a given folder and does the following:
 # 1) Remove annotations outside of the coding spreadsheet bounds
@@ -10,24 +10,19 @@
 # 3) write a new .eaf file with the edits.
 
 #load required librarues
-library(pracma) #lots fo basic functions
-library(stringr)
-library(sjmisc)
-
-################################################################################################################################################################################################################################
-#CHANGE ALL PATHS ACCORDINGLY
-
-#set working directory
-setwd('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/')
+library(pracma); library(sjmisc); library(tidyverse); library(this.path); #Load required libraries
 
 #source necessary fns
-source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A2_HUMLabelDataCleanUp/EafSimpleErrorEditingFunctions.R')
-source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A2_HUMLabelDataCleanUp/EafDeleteAnnotsOutsideCodingSheetBounds_Functions.R')
-source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A2_HUMLabelDataCleanUp/EafTierNameEditingFunctions.R')
+source(this.path::here('EafSimpleErrorEditingFunctions.R'))
+source(this.path::here('EafDeleteAnnotsOutsideCodingSheetBounds_Functions.R'))
+source(this.path::here('EafTierNameEditingFunctions.R'))
+
+#set working directory
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
+setwd(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/')) #Set working directory
 
 #Read csv file with info about annotations outside of coding spreadsheet bounds
-AnnotOutsideCodingSpreadsheetBds_df <- read.csv('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PreCleanUpAnnotsOutsideCodingSheetBds.csv',header = TRUE,quote = "")[,c('StartTimeLineNum','EndTimeLineNum','AnnotIdLineNum','AnnotationLineNum','EafFname')]
-################################################################################################################################################################################################################################
+AnnotOutsideCodingSpreadsheetBds_df <- read.csv(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PreCleanUpAnnotsOutsideCodingSheetBds.csv'),header = TRUE,quote = "")[,c('StartTimeLineNum','EndTimeLineNum','AnnotIdLineNum','AnnotationLineNum','EafFname')]
 
 CurrPath = getwd() #get current path
 aa <- dir(CurrPath, pattern = ".eaf") #dir .eaf files
@@ -52,7 +47,7 @@ for (i in 1:numel(aa)){                                 #
   
   #First, get list of line nums to be deleted
   ################################################################################################################################################################################################################################
-  #There maybe prefixes before the '.eaf' below, eg. 0009_000401_xyz.eaf. In this case, the first argument for gsub would be '_xyz.eaf'. Please 
+  #There maybe suffixes before the '.eaf' below, eg. 0009_000401_xyz.eaf. In this case, the first argument for gsub would be '_xyz.eaf'. Please 
   #change accordingly, below
   EafFileNameRoot = gsub('.eaf','',EafFileName) #get file name root
   ToDeleteLineNumsDetails_df = GetAnnotationLineNumOutsideBds(EafFileNameRoot,AnnotOutsideCodingSpreadsheetBds_df) #get sub-table with details of annotations outside coding bouds for given file
@@ -73,9 +68,9 @@ for (i in 1:numel(aa)){                                 #
   #CHANGE STRING SUFFIXES FOR FILENAME AS NEEDED
   #initialise list to save text as well as filename to save
   FN_ToSave = strcat(EafFileNameRoot,'_Edited.eaf')
-  #CHANGE ALL PATHS ACCORDINGLY
-  FN_AndLocationToSave = strcat('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A3_EditedEafFiles/',FN_ToSave)
   ################################################################################################################################################################################################################################
+  FN_AndLocationToSave = str_c(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A3_EditedEafFiles/'),FN_ToSave)
+
   TextToWrite = c()
   EditsMadeCtr = 0
   

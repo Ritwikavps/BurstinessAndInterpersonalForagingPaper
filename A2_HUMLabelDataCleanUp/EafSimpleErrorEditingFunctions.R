@@ -1,4 +1,4 @@
-#Ritwika VPS, June 2022
+#RV, June 2022
 #This script contains functions used to edit simple errors in .eaf files
 #Required libraries: sjmisc, stringr, pracma
 #also make sure to be in the correct directory

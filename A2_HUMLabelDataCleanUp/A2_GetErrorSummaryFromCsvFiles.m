@@ -1,6 +1,6 @@
 clear; clc
 
-%Ritwika VPS, JUne 2022
+%RV, JUne 2022
 %code to check and flag
     %(comparing adult utt dir and adult orthographic transcription tiers) - are there annoations in the ortho tier that are missing from the
             %utterance direction tier? (while ideally, there are other tiers that this matching should be performed for completeness, the only tiers relevant to the 
@@ -13,20 +13,22 @@ clear; clc
     %non-sensical annotations (eg. W, O, ~, etc.)
     %annotations outside coding sporeadsheet bds
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHNAGE PATH(S) ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/';%This is the base path to the google drive folder that may undergo change
 %read coding spreadsheet info file
-CodingSpreadsheet = readtable(strcat(BasePath,'A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/FNSTETSimplified.csv'));
+[BasePath,~,~] = GetPathsForData(); %get base path
+CodingSpreadsheet = readtable(strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/FNSTETSimplified.csv'));
+
+%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+%CHNAGE 'CleanUpStatus' ACCORDINGLY
+
 CleanUpStatus = 'PreCleanUp'; %CHANGE TO 'PostCleanUp-CodeOnly', 'PreCleanUp', or 'PostCleanUp-CodeAndJM' ACCORDINGLY
 if strcmpi(CleanUpStatus,'PreCleanUp')
-    EafDetailsFromR_path = strcat(BasePath,'A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/'); 
+    EafDetailsFromR_path = strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/'); 
     CsvSuffixForCodingSpreadsheetBds = '_PreCleanUp.csv'; %_EditedMay2023
 elseif strcmpi(CleanUpStatus,'PostCleanUp-CodeOnly') %for when files are from after automated clean up ONLY
-    EafDetailsFromR_path = strcat(BasePath,'A1_HUMLabelData_CleanupPipeline/A4_ParsedEafFilesFromR_PostCleanUp/'); 
+    EafDetailsFromR_path = strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A4_ParsedEafFilesFromR_PostCleanUp/'); 
     CsvSuffixForCodingSpreadsheetBds = '_Edited.csv';
 elseif strcmpi(CleanUpStatus,'PostCleanUp-CodeAndJM') %for when files are from after automated clean up and JM's manual cleanup
-    EafDetailsFromR_path = strcat(BasePath,'A2_HUMLabelData_PostCleanUp/A2_HlabelCsvFiles/');
+    EafDetailsFromR_path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A2_HlabelCsvFiles/');
     CsvSuffixForCodingSpreadsheetBds = '_EditedMay2023.csv';
 end
 %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -77,10 +79,7 @@ for i = 1:numel(FilesFromR_dir)
     end
 end
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHNAGE PATH(S) ACCORDINGLY
-cd(strcat(BasePath,'A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/')) %go to destination
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+cd(strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/')) %go to destination
 
 fileID = fopen(strcat(CleanUpStatus,'EafCodingSpreadsheetMissingFilesSummary.txt'),'w'); %creates new file to write to; 'w' indicates this
 T_AnnotOutsideCodingSheetBds = GetAnnotOutsideCodingSheetBds(CodingSpreadsheet,FilesFromR_dir,fileID,CsvSuffixForCodingSpreadsheetBds); %gte summary table with info about annots outside codingsheet bds

@@ -1,13 +1,12 @@
 clear; clc
 
-%Ritwika VPS, Apr 2022
+%RV, Apr 2022
 %Code to test if there are tier names that are vairations of the standard names.
 %You can run this again on the .csv files parsed from the cleaned-up .eaf files to make sure that everything is in order
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%get path where csv files parsed from eaf files are; CHANGE PATH ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/';%This is the base path to the google drive folder that may undergo change
-CsvPath = strcat(BasePath,'research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/');
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+%get path where csv files parsed from eaf files are; 
+[BasePath,~,~] = GetPathsForData();
+CsvPath = strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/');
 
 cd(CsvPath) %go to path
 CsvDir = dir('*.csv'); %Get .csv files

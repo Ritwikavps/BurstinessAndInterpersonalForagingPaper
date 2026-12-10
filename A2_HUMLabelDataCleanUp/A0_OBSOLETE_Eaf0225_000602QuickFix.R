@@ -1,4 +1,4 @@
-#Ritwika VPS, June 2022
+#RV, June 2022
 #0225_000602.eaf has an issue where several annotation lines are of the form
 #<ANNOTATION_VALUE>X
 # (new line)</ANNOTATION_VALUE>
@@ -7,18 +7,16 @@
 #for completeness' sake. 
 
 #load required librarues
-library(pracma) #lots fo basic functions
-library(stringr)
-library(sjmisc)
+library(pracma); library(stringr); library(sjmisc); library(this.path);
 
-#----------------------------------------------------------------------------------------------------------------------------------------------------------
-#set working directory; CHANGE PATH ACCODINGLY
-setwd('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/')
-#source functions needed
-source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A2_HUMLabelDataCleanUp/EafSimpleErrorEditingFunctions.R')
-#----------------------------------------------------------------------------------------------------------------------------------------------------------
+#Source all user-defined functions required
+source(this.path::here('EafSimpleErrorEditingFunctions.R'))
 
-EafFileName = '0225_000602.eaf'
+#set working directory
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
+setwd(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/'))
+
+EafFileName <- '0225_000602.eaf'
 
 #open connection
 myEditCon = file(description = EafFileName, open="r", blocking = TRUE) #establish connection
@@ -27,11 +25,10 @@ LineNum = 0 #initialise line num
 PrevLineWasAnnot = 0 #check if previous line had an annotation
 CurrLineAnnot = 0
 
-#----------------------------------------------------------------------------------------------------------------------------------------------------------
 #initialise filename to save; Note that I am saving this outside teh A1_EafFiles directory. This is just to open the edited file
 #and make sure that the errors have been edited. I manually move this file into the correct directory after; CHNAGE PATH ACCORDINGLY
-FN_AndLocationToSave = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/0225_000602.eaf'
-#----------------------------------------------------------------------------------------------------------------------------------------------------------
+FN_AndLocationToSave <- str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/0225_000602.eaf')
+
 TextToWrite = c() #initialise list to save text
 
 repeat{ #repeat till line is the empty vector

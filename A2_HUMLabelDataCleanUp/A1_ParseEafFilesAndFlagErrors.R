@@ -1,4 +1,4 @@
-#Ritwika VPS, May 2022; modified Nov 2023
+#RV, May 2022; modified Nov 2023
 #code to parse .eaf files and save annotation details (start time ref, start time ref linenum, start time value; 
 #end time ref, end time ref line num, end time value; annotation id, annotation id line num, annotation value, anotation value line num;
 #tier id type)
@@ -7,40 +7,41 @@
 #or if there is a mismatch in the number of different details corresponding to each annottaion
 
 #load required librarues
-library(pracma) #lots fo basic functions
-library(stringr)
-library(sjmisc)
+library(pracma); library(sjmisc); library(tidyverse); library(this.path); 
+
+#source all user-defined functions
+source(this.path::here('EafParsingFunctions.R'))
+
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
 
 ################################################################################################################################################################################################################################
-#CHANGE ALL PATHS ACCORDINGLY
-
-#For pre-cleanup, use the following block of code for the path to set (and this would depend on your directory setup as well):
-#'~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/'
-#For post-clean up, the path to set is (this would also depend on your directory set up):
-#~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A3_EditedEafFiles/
-  setwd('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/')
-
-#source all user-defined functions; CHANGE PATH ACCORDINGLY
-  source('~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/CodeForGitHub/A2_HUMLabelDataCleanUp/EafParsingFunctions.R')
+#CHANGE 'CleanUpStatus' ACCORDINGLY BELOW
 
 #Note that this script is used to get parsed .csv files from .eaf files before and after clean-up. 
 #This string is sort of the switch we use to go between both cases
 CleanUpStatus = 'PreCleanUp'               #CHANGE TO 'PostCleanUp' or 'PreCleanUp' AS NEEDED
+
 ################################################################################################################################################################################################################################
+
+if (strcmp(CleanUpStatus,'PreCleanUp')){
+  setwd(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A1_EAFFiles/'))
+} else if (strcmp(CleanUpStatus,'PostCleanUp')){
+  setwd(str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A3_EditedEafFiles/'))
+}
 
 CurrPath = getwd() #get current path
 EafDir <- dir(CurrPath, pattern = ".eaf") #dir .eaf files
 
 if (strcmp(CleanUpStatus,'PreCleanUp')){
-  DestinationPath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/'
-  StrToRemoveToGetEafFnRoot = '_EditedMay2023.eaf' #change according to file name. The idea is to get the  file name root (eg. 0009_000603)
-  StrToAddForCsvFn = '_PreCleanUp.csv' #change according to how output file name is expected
-  SinkFileName = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PreCleanUp_EafFileMissingTiersOtherGeneralErrorSummary.txt'
+  DestinationPath = str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A2_ParsedEafFilesFromR_PreCleanUp/')
+  StrToRemoveToGetEafFnRoot = '_EditedMay2023.eaf' #CHANGE according to file name. The idea is to get the  file name root (eg. 0009_000603)
+  StrToAddForCsvFn = '_PreCleanUp.csv' #CHANGE according to how output file name is expected
+  SinkFileName = str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PreCleanUp_EafFileMissingTiersOtherGeneralErrorSummary.txt')
 } else if (strcmp(CleanUpStatus,'PostCleanUp')){
-  DestinationPath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/A4_ParsedEafFilesFromR_PostCleanUp/'
-  StrToRemoveToGetEafFnRoot = '.eaf' #change according to file name. The idea is to get the  file name root (eg. 0009_000603)
-  StrToAddForCsvFn = '.csv' #change according to how output file name is expected
-  SinkFileName = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PostCleanUp_EafFileMissingTiersOtherGeneralErrorSummary.txt'
+  DestinationPath = str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/A4_ParsedEafFilesFromR_PostCleanUp/')
+  StrToRemoveToGetEafFnRoot = '.eaf' #CHANGE according to file name. The idea is to get the  file name root (eg. 0009_000603)
+  StrToAddForCsvFn = '.csv' #CHANGE according to how output file name is expected
+  SinkFileName = str_c(BaseDataPath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/PostCleanUp_EafFileMissingTiersOtherGeneralErrorSummary.txt')
 }
 
 #start writing to o/p file (flags for if a certain tier doesn't exist in a file or if there aren't the same number of 

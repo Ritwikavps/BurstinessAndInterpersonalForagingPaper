@@ -1,4 +1,4 @@
-#Ritwika VPS, June 2022
+#RV, June 2022
 #This script contains functions used to get line nums that need to be deleted, corresponding to annotations that are outside the coding spreadsheet bounds
 #Required libraries: sjmisc, stringr, pracma
 #also make sure to be in the correct directory

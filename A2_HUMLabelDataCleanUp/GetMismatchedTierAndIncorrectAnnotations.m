@@ -1,6 +1,6 @@
 function [T_TierMismatchOrIncorrectAnnot_Output] = GetMismatchedTierAndIncorrectAnnotations(TierInfoTable,T_TierMismatchOrIncorrectAnnot)
 
-%Ritwika VPS, JUne 2022
+%RV, JUne 2022
 
 %function to check whether any annotations are in mismatched tiers and/or if there are non-sensical or missing annotations
 

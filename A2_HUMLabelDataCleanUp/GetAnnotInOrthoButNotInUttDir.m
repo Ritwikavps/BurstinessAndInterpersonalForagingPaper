@@ -1,6 +1,6 @@
 function T_AnnotInOrthoTierButNotAdultUttDirTier_out = GetAnnotInOrthoButNotInUttDir(TierInfoTable,EafFilename,OpTabPlaceHolder)
 
-    %Ritwika VPS, JUne 2022; Modified Nov 2023
+    %RV, JUne 2022; Modified Nov 2023
     
     %function to check whether any annotations that are in the adult orthographic transcription tier are missing from the utternace direction tier or vice-versa
     %In addition, this function also identifies annotations that are in the music and background overlap tiers but missing from the utterance

@@ -1,6 +1,6 @@
 function [OpTab] = GetRogueInfOrAdultAnnotsInOtherTiers(CsvDir,CsvFnRootSuffix)
 
-    %Ritwika VPS, Apr 2022; modified Nov 2023
+    %RV, Apr 2022; modified Nov 2023
     % Code to test if there are annotations that should have been in Adult utt dir or Infant Voc Type are in other tiers
 
     %inputs: -CsvDir (list of csv files parsed from eaf files)

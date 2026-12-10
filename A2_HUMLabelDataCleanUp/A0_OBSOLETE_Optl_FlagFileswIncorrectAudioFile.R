@@ -1,23 +1,25 @@
-#Ritwika VPS
+#RV
 #Jul 2024
 #This script (and associated function(s)) checks and flags for .eaf files whose file names don't match the audio file names. Names of any flagged eaf files are printed
 #as output
 
 #load required librarues
-library(pracma); library(sjmisc); library(tidyverse)
-
-################################################################################################################################################################################################################################
-#CHANGE ALL PATHS AND STRINGS ACCORDINGLY
+library(pracma); library(sjmisc); library(tidyverse); library(this.path);
 
 #set directory with edited .eaf files. This is the path with the edited eaf files (as of Jul 20, 2024, this is the 'Edited May 2023' folder that is post-clean-up by 
-#JM and RVPS; ref to the clean-up README on Box for this)
-PathwEditedEafFiles <- '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/A1_CleanedUpEafFiles/'
-StrToRemove <- '_EditedMay2023.eaf' #this is the string to remove from the eaf file names to get the file name roots
+#JM and RV; ref to the clean-up README on Box for this)
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
+PathwEditedEafFiles <- str_c(BaseDataPath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A1_CleanedUpEafFiles/')
 #This is the csv file with old and new file names
-Csv_wOldFnames <- '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles/ItsFileDetailsWOldFN.csv'
+Csv_wOldFnames <- str_c(BaseDataPath,'MetadataFiles/ItsFileDetailsWOldFN.csv')
+
+################################################################################################################################################################################################################################
+#CHANGE PATH(S) AND STRING(S) ACCORDINGLY
+
+StrToRemove <- '_EditedMay2023.eaf' #this is the string to remove from the eaf file names to get the file name roots
 #This is the directory with the original eaf files (to check for whether the correct audio file was opened or not); Note that the 'IVFCR' at the end is the prefix
 #for the target directories, which are of the form 'IVFCR<InfantID>'
-HumAnnotOrigDir = '~/Library/CloudStorage/Box-Box/IVFCR Coding/IVFCR'
+HumAnnotOrigDir = '~/Downloads/EafFileLocations/'
 ################################################################################################################################################################################################################################
 
 EditedEafFileList <- dir(PathwEditedEafFiles, pattern = ".eaf") #get vector of .eaf files
