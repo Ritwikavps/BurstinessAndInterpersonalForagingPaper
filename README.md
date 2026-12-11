@@ -28,6 +28,8 @@ For HomeBank data access, instructions are available [here](https://talkbank.org
 
 De-identified time series data and downstream analyses and processing outputs for all participants for day-long LENA labelled data, 5-minute human listener labelled data, and the corresponding LENA-labelled subset are available on the [OSF repository](https://osf.io/5xp7z/) associated with this project. Due to the presence of potentially identifying information, some pre-processing outputs are not shared in this OSF repository (see `Metadata_CodeAndFiles.xlsx` or its `.pdf` counterpart for details). Subsets of these excluded files can be reproduced using the code shared here, for readers who have access to tiers 2 and/or 3 described above (limited by the extent of file sharing possible within those tiers). Similarly, raw `.eaf` files for the human listener annotations are not shared in this OSF repository as these contain sensitive information. 
 
+Some of the output files shared in the OSF repository are shared as MATLAB structures (as `.mat` files). While this is a proprietary file format, both Python and [Octave](https://octave.org/) (an open source MATLAB alternative) provide functionalities to work with these files. 
+
 ##  
 
 ### Descriptions of files in this repository
