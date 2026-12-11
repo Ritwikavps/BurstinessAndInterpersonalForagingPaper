@@ -40,9 +40,9 @@ De-identified time series data and downstream analyses and processing outputs fo
 
 `SchematicsForFigs.pptx` contains editable drafts for schematic figures presented in the main text and supplementary info for the Burstiness paper/pre-print (Fig. 1 in the main text as well as Supplementary figures S19, S20, S23).
 
-`GetPathsForData.m` is a function that reads `BaseDataPathConfig.txt` and `LENADataPathConfig.txt` to appropriately configure paths for all MATLAB scripts in this project (see also [**Instructions**](https://github.com/Ritwikavps/BurstinessAndInterpersonalForagingPaper/edit/main/README.md#instructions) below). 
+`GetPathsForData.m` is a function that reads `BaseDataPathConfig.txt` and `LENADataPathConfig.txt` to appropriately configure paths for all MATLAB scripts in this project (see also **Instructions** below). 
 
-`BaseDataPathConfig.txt` contains the dummy path to where all data (except audio files, LENA `.its` files, and `.eaf` files containing human listener annotations) are located.   
+`BaseDataPathConfig.txt` contains the dummy path to where all data (except LENA files (e.g., audio, `.its` files), and `.eaf` files containing human listener annotations) are located.   
 
 `LENADataPathConfig.txt` contains the dummy path to where the raw audio files and other LENA outputs (e.g., `.its` files) are located, should you have full or partial access to these files. 
 
@@ -50,11 +50,11 @@ De-identified time series data and downstream analyses and processing outputs fo
 
 ### Descriptions of directories in this repository
 
-All directories (and sub-directories) in this repository have their own `README` files, with additional details (e.g., which scripts can be executed with the data shared in the project's OSF repository; see below). The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See below for a broad overview of the contents of each directory.
+All directories (and sub-directories) in this repository have their own `README` files, with additional details (e.g., which scripts can be executed with the data shared in the project's OSF repository; also see below). The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See below for a broad overview of the contents of each directory.
 
 Within each directory, sub-directories and/or files are also indexed with prefixes A1, A2, etc. to indicate the order of execution to follow. Some of these are recommendations but most are necessary because later scripts require outputs from previous scripts. Within directories, files with the prefixes A1, A2, etc. are executables, while all other files are supporting functions. 
 
-Data files with potentially identifying information are not available publicly (see also [**Data availability**](https://github.com/Ritwikavps/BurstinessAndInterpersonalForagingPaper/edit/main/README.md#data-availability) above). As such, some code in `A1_LENADataProcessing`, `A2_HUMLabelDataCleanUp`, and `A3_HUMLabelDataProcessing` are only provided to orient the reader since the data to run some scripts are not publicly shared. 
+Data files with potentially identifying information are not available publicly (see also **Data availability** above). As such, some code in `A1_LENADataProcessing`, `A2_HUMLabelDataCleanUp`, and `A3_HUMLabelDataProcessing` are only provided to orient the reader since the data to run some scripts are not publicly shared. 
 
 For details on output files for each executable script (and which of those output files are shared publicly) as well as data organisation, see `Metadata_CodeAndFiles.xlsx/.pdf` and `README_FileAndDirectoryDetails.docx/.pdf` (available in this repository as well as in the associated OSF repository).
 
@@ -64,24 +64,26 @@ Some processing scripts before `A4_DataAnalysis` will write output files only if
 
 - `A2_HUMLabelDataCleanUp` contains code to clean up human listener annotated data (R, MATLAB, Bash, and Perl). <ins>ALL code in this directory require access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>.  
 
-- `A3_HUMLabelDataProcessing` contains code (MATLAB) to extract human listener labels and acoustics of labelled vocalisations from cleaned-up human listener annotation files (`.eaf` files). Code in `A2_HUMLabelDataCleanUp` and `A1_LENADataProcessing` MUST be executed before executing code in this directory. If you have cleaned up `.eaf` files, you can also work directly with those in lieu of executing code in `A2_HUMLabelDataCleanUp`. <ins>`A1_IdOverlapAndFilesWErrors.m` within this directory requires access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>, since access to this data is restricted. All outputs obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
+- `A3_HUMLabelDataProcessing` contains code (MATLAB) to extract human listener labels and acoustics of labelled vocalisations from cleaned-up human listener annotation files (`.eaf` files). Code in `A2_HUMLabelDataCleanUp` and `A1_LENADataProcessing` MUST be executed before executing code in this directory. If you have cleaned-up `.eaf` files, you can also work directly with those in lieu of executing code in `A2_HUMLabelDataCleanUp`. <ins>`A1_IdOverlapAndFilesWErrors.m` within this directory requires access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>, since access to this data is restricted. All outputs obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
 
 - `A4_DataAnalysis` contains code (R, MATLAB) to analyse data presented in the Burstiness paper and associated supplementary file. <ins>ALL code in this directory can be executed with data provided in the project's OSF repository</ins>. 
 
 - `A5_Plotting` contains code (MATLAB) to generate plots presented in the Burstiness paper and associated supplementary file. <ins>ALL code in this directory can be executed with data provided in the project's OSF repository</ins>.
 
+- See **Instructions** below for details on `Data_ForBurstinessPaper`.
+
 ## 
 ## Instructions
 
-- `Data_ForBurstinessPaper` is the (suggested) working data directory for the project and where all data except LENA outputs (e.g., audio files, `.its` files) go. Download all data shared in the OSF repository associated with this project and move them to the `Data_ForBurstinessPaper` folder (see also the `README` within the folder and `Metadata_CodeAndFiles.xlsx/.pdf`. `Metadata_CodeAndFiles.xlsx/.pdf`, in particular, provides a roadmap for the data organisation).
+- `Data_ForBurstinessPaper` is the (suggested) working data directory for the project and where all data except LENA outputs (e.g., audio files, `.its` files) go. Download all data shared in the OSF repository associated with this project and move them to the `Data_ForBurstinessPaper` folder (see also the `README` within the folder and `Metadata_CodeAndFiles.xlsx/.pdf`. The latter, in particular, provides a roadmap for the data organisation).
 - Once you have this set up, go to `BaseDataPathConfig.txt` and edit the path pointing to `Data_ForBurstinessPaper` accordingly. Make sure to read the instructions provided in `GetPathsForData.m`.
-- Should you have access to them, the LENA outputs (e.g., audio files, `.its` files), they can be placed anywhere you deem fit (ideally outside the project). Once you have this set up, go to `LENADataPathConfig.txt` and edit the path pointing to the LENA files accordingly. Make sure to read the instructions provided in `GetPathsForData.m`. 
-- Once these two steps are completed, you should be able to run all scripts without path issues (see below for a handful of exceptions). All R scripts use relative paths, so as long as `BaseDataPathConfig.txt` points to the correct path for `Data_ForBurstinessPaper`, and the organisation of the provided code is not changed, you should not run into any issues.
+- Should you have access to them, the LENA outputs (e.g., audio files, `.its` files) can be placed anywhere you deem fit (ideally outside the project). Once you have this set up, go to `LENADataPathConfig.txt` and edit the path pointing to the LENA files accordingly. Make sure to read the instructions provided in `GetPathsForData.m`. 
+- Once these two steps are completed, you should be able to run all scripts without path issues (see below for a handful of exceptions). All R scripts use relative paths, so as long as `BaseDataPathConfig.txt` points to the correct path for `Data_ForBurstinessPaper` AND the organisation of the provided code is not changed, you should not run into any issues.
 
-The following are the exceptions to the configured paths above + a couple of other notes for a few scripts:
-- Paths within `A3_RunFolderSegments.sh` and `A4_RunFolderRecorderpauses.sh`need to be edited (2 lines in each script, see instructions within the scripts)
+The following are the exceptions to the configured paths above + a few extra notes for a handful of scripts:
+- Paths within `A3_RunFolderSegments.sh` and `A4_RunFolderRecorderpauses.sh`need to be edited (2 lines in each script, see instructions within the scripts).
 - `getPraatAcoustics.m` has a hard-coded path to Praat on line 32. Please make sure that this is edited according to your filesystem before executing `A5_GetTSBatchProcess.m` in folder `A1_LENADataProcessing`, and `A2_TSAcousticsBatchProcessHUMlabel.m` in folder `A3_HUMLabelDataProcessing`. Note that these scripts do require access to LENA audio and other files that are not shared in the OSF repository, however, so this only applies if you have access to the relevant files.
-- In folder `A2_HUMLabelDataCleanUp`, `A1_ParseEafFilesAndFlagErrors.R` and `A2_GetErrorSummaryFromCsvFiles.m` are used on `.eaf` files pre- and post-clean up (See also in-folder `README` as well as comments in the scripts for details). As such, the clean-up status is indicated by a `CleanUpStatus` variable, which should be edited as indicated in the scripts. These instances are clearly indicated in the scripts (by `%-------------------------------------------` (in MATLAB) or `#########################################################` (in R)).
+- In folder `A2_HUMLabelDataCleanUp`, `A1_ParseEafFilesAndFlagErrors.R` and `A2_GetErrorSummaryFromCsvFiles.m` are used on `.eaf` files pre- and post-clean up (see also in-folder `README` as well as comments in the scripts for details). As such, the clean-up status is indicated by a `CleanUpStatus` variable, which should be edited as indicated in the scripts. These instances are clearly indicated in the scripts (by `%-------------------------------------------` (in MATLAB) or `#########################################################` (in R)).
 - `A5_GetTSBatchProcess.m` (in folder `A1_LENADataProcessing`) requires a `TempTS` temporary folder to be created in `Data_ForBurstinessPaper/LENAData` (see `Metadata_CodeAndFiles.xlsx/.pdf` for data organisation as well as the relevant MATLAB script for details) before execution. Similarly, `A2_TSAcousticsBatchProcessHUMlabel.m` (in folder `A3_HUMLabelDataProcessing`) requires a `TempTS` temporary folder to be created in `Data_ForBurstinessPaper/HUMLabelData/A2_HUMLabelData_PostCleanUp/` prior to execution.
 
 ##
@@ -89,6 +91,5 @@ The following are the exceptions to the configured paths above + a couple of oth
 Some notes about terminology used in the code:  
 - The terms IEI and IVI are used interchangeably to mean inter-event intervals (as described in the Burstiness paper and pre-print) and equivalently, inter-vocalisation intervals, in that the relevant events are vocalisations.
 - The Burstiness paper and pre-print use the short-hands `ChSp` (infant speech-related), `ChNsp` (infant non-speech-realated), and `Ad` (adult) for vocalisation types analysed in or relevant to the study. Throughout the code, however, these vocalisations are indicated using the short-hands `CHNSP` (infant speech-related), `CHNNSP` (infant non-speech-realated), and `AN` (adult). In addition, `CHN` indicates the combined `CHNSP` (infant speech-related) and `CHNNSP` (infant non-speech-realated) category.
-- Response effects are not betas (standardised regression coeffs) because the categorical response variable is not standardised (using scale) before the regression. However, these are extensively referred to as betas in the code and this terminology is not accurate (the correct terminology would be cohen's D), but it crept in early on, and this might be the best place to point it out. 
 
 
