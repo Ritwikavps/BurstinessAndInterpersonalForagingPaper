@@ -15,10 +15,6 @@ This directory contains code that does the following:
 - _R packages_: sjmisc (2.8.11), pracma (2.4.6), tidyverse (2.0.0), this.path (2.8.0), lme4 (1.1-35.5), lmerTest (3.1-3), performance (0.15.3)  
 - _Other software_: Praat (v6.2.08)
 
-## Instructions
-
-
-
 ##
 
 ### Data availability
@@ -44,7 +40,12 @@ De-identified time series data and all downstream analyses and processing output
 
 `Metadata_CodeAndFiles.pdf`, `README_FileAndDirectoryDetails.pdf`, and `SchematicsForFigs.pdf` are `.pdf` counterparts of these files.
 
-`BaseDataPathConfig.txt` and `LENADataPathConfig.txt` contain dummy paths to where all data 
+`GetPathsForData.m` is the function that reads `BaseDataPathConfig.txt` and `LENADataPathConfig.txt` to appropriately configure paths for all MATLAB scripts in this project (see also [**Instructions**](https://github.com/Ritwikavps/BurstinessAndInterpersonalForagingPaper/edit/main/README.md#instructions) below). 
+
+`BaseDataPathConfig.txt` contains the dummy path to where all data (except audio files, LENA `.its` files, and `.eaf` files containing human listener annotations) are located.   
+
+`LENADataPathConfig.txt` contains the dummy path to where the raw audio files and other LENA outputs (e.g., `.its` files) are located, should you have full or partial access to these files. 
+
 ## 
 
 ### Descriptions of directories in this repository
@@ -69,11 +70,20 @@ Some processing scripts before `A4_DataAnalysis` will write output files only if
 
 - `A5_Plotting` contains code (MATLAB) to generate plots presented in the Burstiness paper and associated supplementary file. <ins>ALL code in this directory can be executed with data provided in the project's OSF repository</ins>.
 
-##
+## 
+## Instructions
 
-Please make sure that all paths are correct before executing scripts. 
+- `Data_ForBurstinessPaper` is the (suggested) working data directory for the project and where all data except LENA outputs (e.g., audio files, `.its` files) go. Download all data shared in the OSF repository associated with this project and move them to the `Data_ForBurstinessPaper` folder (see also the `README` within the folder and `Metadata_CodeAndFiles.xlsx/.pdf`. `Metadata_CodeAndFiles.xlsx/.pdf`, in particular, provides a roadmap for the data organisation).
+- Once you have this set up, go to `BaseDataPathConfig.txt` and edit the path pointing to `Data_ForBurstinessPaper` accordingly. Make sure to read the instructions provided in `GetPathsForData.m`.
+- Should you have access to them, the LENA outputs (e.g., audio files, `.its` files), they can be placed anywhere you deem fit (ideally outside the project). Once you have this set up, go to `LENADataPathConfig.txt` and edit the path pointing to the LENA files accordingly. Make sure to read the instructions provided in `GetPathsForData.m`. 
+- Once these two steps are completed, you should be able to run all scripts without path issues (see below for a handful of exceptions). All R scripts use relative paths, so as long as `BaseDataPathConfig.txt` points to the correct path for `Data_ForBurstinessPaper`, and the organisation of the provided code is not changed, you should not run into any issues.
 
-To the best of the author's knowledge, lines of code where paths might need changing or other important notes are present have been demarcated by `%-------------------------------------------` (in MATLAB) or `#########################################################` (in R) above and below the block of code/comments that require the reader's attention. 
+The following are the exceptions to the configured paths above + a couple of other notes for a few scripts:
+- Paths within `A3_RunFolderSegments.sh` and `A4_RunFolderRecorderpauses.sh`need to be edited (2 lines in each script, see instructions within the scripts)
+- `getPraatAcoustics.m` has a hard-coded path to Praat on line 32. Please make sure that this is edited according to your filesystem before executing `A5_GetTSBatchProcess.m` in folder `A1_LENADataProcessing`, and `A2_TSAcousticsBatchProcessHUMlabel.m` in folder `A3_HUMLabelDataProcessing`. Note that these scripts do require access to LENA audio and other files that are not shared in the OSF repository, however, so this only applies if you have access to the relevant files.
+- In folder `A2_HUMLabelDataCleanUp`, `A1_ParseEafFilesAndFlagErrors.R` and `A2_GetErrorSummaryFromCsvFiles.m` are used on `.eaf` files pre- and post-clean up (See also in-folder `README` as well as comments in the scripts for details). As such, the clean-up status is indicated by a `CleanUpStatus` variable, which should be edited as indicated in the scripts. These instances are clearly indicated in the scripts (by `%-------------------------------------------` (in MATLAB) or `#########################################################` (in R)).
+- `A5_GetTSBatchProcess.m` (in folder `A1_LENADataProcessing`) requires a `TempTS` temporary folder to be created in `Data_ForBurstinessPaper/LENAData` (see `Metadata_CodeAndFiles.xlsx/.pdf` for data organisation as well as the relevant MATLAB script for details) before execution. Similarly, `A2_TSAcousticsBatchProcessHUMlabel.m` (in folder `A3_HUMLabelDataProcessing`) requires a `TempTS` temporary folder to be created in `Data_ForBurstinessPaper/HUMLabelData/A2_HUMLabelData_PostCleanUp/` prior to execution.
+
 ##
 
 Some notes about terminology used in the code:  
