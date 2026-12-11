@@ -1,10 +1,12 @@
 clear; clc
-%Ritwika VPS; plots mean, median, max and min duration of segment labels and mean, median, max and min number of segments at the recording day level for Validation 
+%RV; plots mean, median, max and min duration of segment labels and mean, median, max and min number of segments at the recording day level for Validation 
 % data. Based on 0 ivi merged segments for CHNSP, CHNNSP and AN (FAN/MAN treated as a single category) and all others not 0 Ivi merged. Only recordings at 3, 6, 9, 
 % or 18 months included. This is specifically for the SI of the Burstiness paper draft. Note that, in the case of human-listener labelled data, we are using data that has
 % been processed for overlaps and all overlaps have been removed. 
 
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries')
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/DataDescriptionSummaries/');
+cd(BasePath)
 L5_DurTab = readtable('L5minSegmentLevelDurationSummaryStats_0IviMerged_ChnAdOnly.csv');
 H5_AllAdDurTab = readtable('H5min-AllAdSegmentLevelDurationSummaryStats_0IviMerged_ChnAdOnly.csv');
 H5_TAdDurTab = readtable('H5min-TAdSegmentLevelDurationSummaryStats_0IviMerged_ChnAdOnly.csv');

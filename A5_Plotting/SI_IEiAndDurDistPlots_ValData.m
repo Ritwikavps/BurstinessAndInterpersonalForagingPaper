@@ -1,4 +1,4 @@
-%Ritwika VPS;
+%RV;
 %This script plots the IEI and duration distribtions for validation data, without subsetting for age. Distributions represent data after vocs of the same type 
 % (CHNSP, CHNNSP, or AN) with 0 IEI separation have been merged together.
 
@@ -20,8 +20,7 @@
 clearvars; clc
 DataClrs = [0 0 0; 178 24 43; 33 102 172]/256;
 
-%This is the base path to the files that may undergo change
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
+[BasePath,~,~] = GetPathsForData(); %Get paths
 destinationpath_Dur = strcat(BasePath,'ResultsTabs/UttDurTabs/'); %get destination path to write duration tabs
 
 %Read meta data table

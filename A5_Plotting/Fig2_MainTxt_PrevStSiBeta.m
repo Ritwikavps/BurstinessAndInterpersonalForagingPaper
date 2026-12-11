@@ -9,8 +9,9 @@ ValDataClrs = [119 39 89; 63 139 156; 163 179 96]/256; %line colours for each da
 ValDataTypeList = {'LENA5min','Hum-AllAd','HumChildDirAdOnly'};
 ValDataLegend = {'L: 5 min','H: All Adult','H: Child-directed Adult'};
 
-Basepath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/';
-cd(Basepath)
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/ResponseAnalyses/');
+cd(BasePath)
 wCtrlTab = readtable('RespEff_W_PrevStSizCtrl_VarsScaleLog_CorpusLvl_IviOnly_CI99_9prc.csv');
 
 GetPrevStSiEffFig(wCtrlTab,LENAClrs,ValDataClrs,ValDataTypeList,ValDataLegend)

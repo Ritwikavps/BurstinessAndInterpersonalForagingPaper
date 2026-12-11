@@ -1,13 +1,12 @@
 clear; clc;
 
-%Ritwika VPS; Jan 2026
+%RV; Jan 2026
 % This is part of additional plotting code being written for the Burstiness paper in response to reviewer comments. Here, I plot response effect results of the prev. 2 IEI 
 % analyses vs the previous 1 IEI analyses to show the effect of taking more history into account.
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS APPROPRIATELY
-DataPath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/';
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+DataPath = strcat(BasePath_Init,'ResultsTabs/ResponseAnalyses/');
+
 %read in tables, filter data, etc
 cd(DataPath)
 DataTab_2IEI_5s = readtable('Rev_RespEff_W_Prev2StSizCtrl_not_sum_5sRespWin_VarsScaleLog_CorpusLvl_IviOnly_CI99_9prc.csv'); %results from prev 2 IEI supplemental analyses
@@ -147,7 +146,7 @@ for i = 1:numel(RespTypeStr)
     end
 end
 ylabel('Effect of response on IEI length (\beta)'); xlabel('Vocalization type'); title('A'); %labels
-xlim(axes1,[0.8 2.2]); ylim(axes1,[-0.35 0.18]); %limits
+xlim(axes1,[0.8 2.2]); ylim(axes1,[-0.35 0.195]); %limits
 hold(axes1,'off');
 set(axes1,'FontSize',24,'XGrid','on','XLimitMethod','tight','XTick',[1 2],'XTickLabel',{'ChSp','Ad'},'YGrid','on','YLimitMethod','tight','YMinorGrid',...
     'on','YMinorTick','on','ZLimitMethod','tight');
@@ -278,7 +277,7 @@ function PlotRespEffValData(IpTab,RespTypeStr,DataType,XVec,YVarToPlot,MkrType,L
         SigTxt = '';
     end
 
-    text(XVec,posYDelta,SigTxt,'HorizontalAlignment','center','FontSize',22,'FontName','Helvetica Neue','Rotation',90) %add significance indicator
+    text(XVec,posYDelta,SigTxt,'HorizontalAlignment','center','FontSize',28,'FontName','Helvetica Neue','Rotation',90) %add significance indicator
 
 end
 

@@ -1,9 +1,11 @@
-%Ritwika VPS; Oct 2024
+%RV; Oct 2024
 %This set of functions generates supplementary figs that summarise the data: Distribution of ages (in days) for each infant age in month, for LENA day-long data and validation data.
 
 clear; clc
 
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles') %go to relevant path for LENA day-long metadata
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'MetadataFiles');
+cd(BasePath) %go to relevant path for LENA day-long metadata
 LdayMetadata = readtable('MergedTSAcousticsMetadata.csv'); %read in relevant table (LENA day long data)
 ValMetadata = readtable('ValDataMergedTSMetaDataTab.csv'); %read in relevant table (validation data)
 uAgeMonth = [3 6 9 18]; %get set of unique ages in months used in the study

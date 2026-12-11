@@ -1,6 +1,6 @@
 clear; clc
 
-% Ritwika VPS; Feb 2026
+% RV; Feb 2026
 % This script is designed to show the burstiness in the data across different time scales a la figures in Abney et al. 2015 (Multiple Coordination Patterns in Infant 
 % and Adult Vocalizations) and Warlaumont et al, 2021 (Daylong Mobile Audio Recordings Reveal Multitimescale Dynamics in Infants' Vocal Productions and Auditory 
 % Experiences).
@@ -13,21 +13,20 @@ clear; clc
     % - Pick an hour-long window that contains that 5 minute window
     % - Plot the daylong infant (ChSp) and adult onsets + the hour subset (from daylong data) + the 5 min (daylong, human labelled).
 
-%------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
-Basepath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
+%Get paths
+[BasePath,~,~] = GetPathsForData();
+
 %LENA daylong data
-Lday_Path = strcat(Basepath,'LENAData/A8_NoAcoustics_0IviMerged_LENA/'); %path
+Lday_Path = strcat(BasePath,'LENAData/A8_NoAcoustics_0IviMerged_LENA/'); %path
 Lday_FileStr = '*_NoAcoustics_0IviMerged_LENA.csv'; %common string added to the file name root
 %Human labelled data path: all adult vocs
-H_All_Path = strcat(Basepath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A9_NoAcoustics_0IviMerged_Hum/');
+H_All_Path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A9_NoAcoustics_0IviMerged_Hum/');
 H_All_FileStr = '*_NoAcoustics_0IviMerged_Hum.csv';
 %Human labelled data path: child directed adult only
-H_TAd_Path = strcat(Basepath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly/');
+H_TAd_Path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly/');
 H_TAd_FileStr = '*_NoAcoustics_0IviMerged_ChildDirANOnly_Hum.csv';
 
-AnnotSpreadSheet = readtable(strcat(Basepath,'MetadataFiles/FNSTETSimplified.csv')); %annotation spreadsheet that has details of annotated 5 min sections
-%------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+AnnotSpreadSheet = readtable(strcat(BasePath,'MetadataFiles/FNSTETSimplified.csv')); %annotation spreadsheet that has details of annotated 5 min sections
 
 %--1. Randomly choose human labelled file and verify that corresponding Lday data has no subrecs-------------------------------------
 cd(H_All_Path);

@@ -1,9 +1,12 @@
-%Ritwika VPS; Oct 2024
+%RV; Oct 2024
 %This set of functions generates supplementary figs that summarise the data: Total number of vocalisations across the different datasets and total duration of vocs across 
 % different datasets
 
 clear; clc
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries') %go to relevant path
+
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/DataDescriptionSummaries/');
+cd(BasePath) %go to relevant path
 
 BarClrs = [244 223 165; 119 39 89; 63 139 156]/256; %line colours for each data type
 DatasetType = {'Lday';'L5min';'H5min-AllAd'}; %list of the data sets 

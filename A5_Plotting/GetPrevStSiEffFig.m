@@ -1,6 +1,6 @@
 function [] = GetPrevStSiEffFig(wCtrlTab,LENAClrs,ValDataClrs,ValDataTypeList,ValDataLegend)
 
-%Ritwika VPS; Aug 2024
+%RV; Aug 2024
 %This function plots infant and adult previous step size betas for LENA day-long data (subplot A) and LENA 5 min, and human-labelled data (subplot B).
 %Inputs: wCtrl_Tab: stats results table with resluts from response effects analysis WITH previous step size controls.
       %- LENAClrs: the line/marker colours for LENA day-long data, as RGP triplets. The first specified colour is for infant vocaliser, and the second colour is for adult. 

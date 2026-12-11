@@ -1,9 +1,11 @@
 clear; clc
-%Ritwika VPS; plots mean, median, max and min duration of segment labels and mean, median, max and min number of segments at the recording day level for LENA day long data. Based on 
+%RV; plots mean, median, max and min duration of segment labels and mean, median, max and min number of segments at the recording day level for LENA day long data. Based on 
 % 0 ivi merged segments for CHNSP, CHNNSP and AN (FAN/MAN treated as a single category) and all others not 0 Ivi merged. Only recordings at 3, 6, 9, or 18 months included. This is 
 % specifically for the SI of Burstiness paper draft. 
 
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries')
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/DataDescriptionSummaries/');
+cd(BasePath)
 IpTab = readtable('LdaySegDurAndNumsSummaryStats_ChnAd0IviMerged.xlsx','Sheet','FullTable');
 
 %get segment indices for each class of segment labels

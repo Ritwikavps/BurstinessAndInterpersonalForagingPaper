@@ -1,13 +1,12 @@
 clear; clc;
 
-%Ritwika VPS; Jan 2026
+%RV; Jan 2026
 % This is part of additional plotting code being written for the Burstiness paper in response to reviewer comments. Here, I plot results of the prev. 2 IEI analyses to show the
 % effect of taking more history into account.
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS APPROPRIATELY
-DataPath = '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/';
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+DataPath = strcat(BasePath_Init,'ResultsTabs/ResponseAnalyses/');
+
 %read in tables, filter data, etc
 cd(DataPath)
 DataTab_2IEI_5s = readtable('Rev_RespEff_W_Prev2StSizCtrl_not_sum_5sRespWin_VarsScaleLog_CorpusLvl_IviOnly_CI99_9prc.csv'); %results from prev 2 IEI supplemental analyses
@@ -41,7 +40,7 @@ for i_plt = 1:height(LENAClrs) %1 prev IEI model
     plot(NaN,NaN,'Marker','o','LineStyle','-','LineWidth',1.5,'Color',LENAClrs(i_plt,:),'MarkerFaceColor',LENAClrs(i_plt,:))
 end
 for i_plt = 1:height(LENAClrs) %2 prev IEI model
-    plot(NaN,NaN,'Marker','s','LineStyle',':','LineWidth',2,'Color',LENAClrs(i_plt,:),'MarkerFaceColor',LENAClrs(i_plt,:))
+    plot(NaN,NaN,'Marker','s','LineStyle',':','LineWidth',2,'Color',LENAClrs(i_plt,:),'MarkerFaceColor',[1 1 1])
 end
 %1 prev IEI model-------------------------------------
 X_Offset = [-0.15 -0.05]; %staggering the x values a bit from the actual infantage_months for viz purposes. This is the offset amount for the 1 previous IEI model

@@ -1,8 +1,11 @@
-%Ritwika VPS; Feb 2025
+%RV; Feb 2025
 %This set of functions generates supplementary figs that summarise the data: Bar plots and box charts for duration and voc nums by age and voc type 
 %(for LENA day-long data) 
 clear; clc
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries') %go to relevant path
+
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/DataDescriptionSummaries/');
+cd(BasePath) %go to relevant path
 
 %set colours for different plots
 LdayClrs_ChnAn = [0.14 0.36 0.59; %CHN

@@ -1,13 +1,12 @@
 clearvars; clc
 
-%Ritwika VPS: code to plot the transformed CurrIVI-PrevIVI regression as well as the WR-WOR residuals in the schematic figure in main text, as well as the more detailed associated 
+%RV: code to plot the transformed CurrIVI-PrevIVI regression as well as the WR-WOR residuals in the schematic figure in main text, as well as the more detailed associated 
 % SI figs. To do this, we use LENA day-long data where the infant is the vocaliser and the adult is the responder, and pick an infant age randomly and response window = 5s (cuz 
 % this is a stable response window and corresponds to LENA conv turns) (for WR-WOR residuals).
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHANGE PATHS AND INPUT STRINGS ACCORDINGLY
-Basepath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/';
-cd(Basepath) %go to path with table
+[BasePath_Init,~,~] = GetPathsForData(); %Get paths
+BasePath = strcat(BasePath_Init,'ResultsTabs/ResponseAnalyses/');
+cd(BasePath) %go to path with table
 Opts = detectImportOptions('TransformedIVIsAndResidsFromPrevIVILmer_AgeBlockLvl_LENA.csv'); %get table import options (this is so we can set columns to the correct data type, eg. string, double, etc)
 VarNames = Opts.VariableNames; %Get the variabl names for the table
 RespVarNames = VarNames(contains(VarNames,'Response_')); %get the set of response variable names (these need to be set to 'double')
@@ -16,7 +15,6 @@ Opts = setvartype(Opts,'InfantID','string'); %set infant ID data type as string
 DataTab = readtable('TransformedIVIsAndResidsFromPrevIVILmer_AgeBlockLvl_LENA.csv',Opts); %Read in data table with the correct options
 
 StatsTab = readtable('AgeLvlPrevIVIBetaAndIntercept_LENA.csv'); %read in table with betas and intercepts
-% -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 WOR_Clr = [206 100 99]/256; WR_Clr = [126 167 45]/256; %colours to plot for WR and WOR
 
