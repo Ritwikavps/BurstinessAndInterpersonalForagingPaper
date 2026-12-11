@@ -1,4 +1,6 @@
-This directory contains all pre-processing code used to prepare LENA data for analyses reported in this study. Data required to execute the scripts in this directory contain potentially identifying information. As such, access to this data is restricted, and the provided code is intended to orient the reader. For details on output files for each executable script (and which of those output files are shared publicly) as well as data organisation, see `Metadata_CodeAndFiles.xlsx/.pdf` and `README_FileAndDirectoryDetails.docx/.pdf` (available in the main repository as well as in the associated OSF repository).
+This directory contains all pre-processing code used to prepare LENA data for analyses reported in this study. 
+
+Data required to execute the scripts in this directory contain potentially identifying information. As such, access to this data is restricted, and the provided code is intended to orient the reader. For details on output files for each executable script (and which of those output files are shared publicly) as well as data organisation, see `Metadata_CodeAndFiles.xlsx/.pdf` and `README_FileAndDirectoryDetails.docx/.pdf` (available in the main repository as well as in the associated OSF repository).
 
 `A1_CopyItsFilestoFolder.m` copies `.its` files for each infant to a single common directory. Also creates `.csv` files with filename and infant ID info.
 
