@@ -75,7 +75,7 @@ Some processing scripts before `A4_DataAnalysis` will write output files only if
 ## 
 ## Instructions
 
-- `Data_ForBurstinessPaper` is the (suggested) working data directory for the project and where all data except LENA outputs (e.g., audio files, `.its` files) go. Download all data shared in the OSF repository associated with this project and move them to the `Data_ForBurstinessPaper` folder (see also the `README` within the folder and `Metadata_CodeAndFiles.xlsx/.pdf`. The latter, in particular, provides a roadmap for the data organisation).
+- `Data_ForBurstinessPaper` is the (suggested) working data directory for the project and where all data except LENA outputs (e.g., audio files, `.its` files) go. Download all data shared in the OSF repository associated with this project and move them to the `Data_ForBurstinessPaper` folder (see also `DataInstructions.md` within the folder and `Metadata_CodeAndFiles.xlsx/.pdf`. The latter, in particular, provides a roadmap for the data organisation).
 - Once you have this set up, go to `BaseDataPathConfig.txt` and edit the path pointing to `Data_ForBurstinessPaper` accordingly. Make sure to read the instructions provided in `GetPathsForData.m`.
 - Should you have access to them, the LENA outputs (e.g., audio files, `.its` files) can be placed anywhere you deem fit (ideally outside the project). Once you have this set up, go to `LENADataPathConfig.txt` and edit the path pointing to the LENA files accordingly. Make sure to read the instructions provided in `GetPathsForData.m`.
 - For MATLAB files, add the full downloaded `BurstinessAndInterpersonalForagingPaper` repository (including all folders and subfolders) to path (using the `Add to Path` option in MATLAB). 
