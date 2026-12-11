@@ -7,11 +7,34 @@ This directory contains code that does the following:
 - performs validation of the LENA automatic labelling using human listener-labelled data
 - plots all figures in the paper 'Burstiness and Interpersonal Foraging Betweeen Human Infants and Caregivers in the Vocal Domain' and associated supplementary file
 
-Languages: MATLAB (R2024b), R (version 4.2.0 (2022-04-22) -- "Vigorous Calisthenics"), Bash, Perl
+##
 
-Audio, `.its` files, and other relevant files for recordings for participants who gave permission for their data to be shared are available on [HomeBank](https://doi.org/10.21415/T54S3C). De-identified time series data and all downstream analyses and processing outputs are available for all participants for day-long LENA labelled data, 5-minute human listener labelled data, and the corresponding LENA-labelled subset are available on the [OSF repository](https://osf.io/5xp7z/) associated with this project. Raw `.eaf` files for the human listener annotations are not publicly shared.
+### Technical details
+
+- _Languages_: MATLAB (R2024a; no additional toolboxes required), R (version 4.2.0 (2022-04-22) -- "Vigorous Calisthenics"), Bash, Perl (v5.34.1)  
+- _R packages_: sjmisc (2.8.11), pracma (2.4.6), tidyverse (2.0.0), this.path (2.8.0), lme4 (1.1-35.5), lmerTest (3.1-3), performance (0.15.3)  
+- _Other software_: Praat (v6.2.08)
+
+## Instructions
+
+
+
+##
+
+### Data availability
+
+Due to the sensitive nature of the audio data and associated non-de-identified outputs (e.g., LENA `.its` files, annotation transcripts), we had three tiers of data sharing: 
+1. Only within the research team (for participants who did not give permission for their data to be shared).
+2. In repositories (e.g., HomeBank) that allow for restricting access to users with human subjects research ethics training and who have signed an agreement regarding how they will handle the data. This tier is available through the [San Joaquin Valley HomeBank corpus](https://doi.org/10.21415/T54S3C).
+3. Public, after last names and particularly private episodes have been redacted. These can be accessed by anyone with a TalkBank login, via the [San Joaquin Valley Public HomeBank corpus](https://talkbank.org/homebank/access/Public/SanJoaquin-Public.html).
+
+For HomeBank data access, instructions are available [here](https://talkbank.org/homebank/membership.html).  
+
+De-identified time series data and all downstream analyses and processing outputs are available for all participants for day-long LENA labelled data, 5-minute human listener labelled data, and the corresponding LENA-labelled subset are available on the [OSF repository](https://osf.io/5xp7z/) associated with this project. Due to the presence of potentially identifying information, some pre-processing outputs are not shared in this OSF repository (see `Metadata_CodeAndFiles.xlsx` or its `.pdf` counterpart for details). Subsets of these excluded files can be reproduced using the code shared here, for readers who have access to tiers 2 and/or 3 described above (limited by the extent of file sharing possible within those tiers). Similarly, raw `.eaf` files for the human listener annotations are not shared in this OSF repository as these contain sensitive information. 
 
 ##  
+
+### Descriptions of files in this repository
 
 `Metadata_CodeAndFiles.xlsx` lists all executable scripts and points them to the files they generate (sheet `DataAndResultsFileOps` for data and results file outputs, sheet `MetadataOps` for metadata file outputs). This excel file also indicates the directories these files are located in (shared in the [OSF repository](https://osf.io/5xp7z/) associated with this project), whether or not they are shared publicly, and the figure/table/supplementary section in the Burstiness paper/pre-print they are associated with. Further, the sheet `DataOrganisation` outlines the data organisation structure in this project which is reflected in the [OSF repository](https://osf.io/5xp7z/) associated with this project. 
 
@@ -19,29 +42,35 @@ Audio, `.its` files, and other relevant files for recordings for participants wh
 
 `SchematicsForFigs.pptx` contains drafts for schematic figures presented in the main text and supplementary info for the Burstiness paper/pre-print.
 
+`Metadata_CodeAndFiles.pdf`, `README_FileAndDirectoryDetails.pdf`, and `SchematicsForFigs.pdf` are `.pdf` counterparts of these files.
+
+`BaseDataPathConfig.txt` and `LENADataPathConfig.txt` contain dummy paths to where all data 
 ## 
 
-Data files with potentially identifying information are not available publicly. As such, some code in the `A1_LENADataProcessing` and `A2_HUMLabelDataCleanUp` folders are only provided to orient the reader since the data to run some scripts are not publicly shared. See the OSF repository associated with this project for all publicly shared data and metadata files associated with this project. For details on output files for each executable script (and which of those output files are shared publicly) as well as data organisation, see `Metadata_CodeAndFiles.xlsx` and `README_FileAndDirectoryDetails.docx` (available in this repository as well as in the associated OSF repository).
+### Descriptions of directories in this repository
 
-The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See relevant `README` files in each directory for details about directory contents. See below for a broad overview of the contents of each directory.
+All directories (and sub-directories) in this repository have their own `README` files, with additional details (e.g., which scripts can be executed with the data shared in the project's OSF repository; see below). The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See below for a broad overview of the contents of each directory.
 
 Within each directory, sub-directories and/or files are also indexed with prefixes A1, A2, etc. to indicate the order of execution to follow. Some of these are recommendations but most are necessary because later scripts require outputs from previous scripts. Within directories, files with the prefixes A1, A2, etc. are executables, while all other files are supporting functions. 
 
+Data files with potentially identifying information are not available publicly (see also [**Data availability**](https://github.com/Ritwikavps/BurstinessAndInterpersonalForagingPaper/edit/main/README.md#data-availability) above). As such, some code in `A1_LENADataProcessing`, `A2_HUMLabelDataCleanUp`, and `A3_HUMLabelDataProcessing` are only provided to orient the reader since the data to run some scripts are not publicly shared. 
+
+For details on output files for each executable script (and which of those output files are shared publicly) as well as data organisation, see `Metadata_CodeAndFiles.xlsx/.pdf` and `README_FileAndDirectoryDetails.docx/.pdf` (available in this repository as well as in the associated OSF repository).
+
 Some processing scripts before `A4_DataAnalysis` will write output files only if the file does not exist in the specified location. As such, I recommend deleting or moving previously existing files before executing scripts in folders before `A4_DataAnalysis`.
 
-##
+- `A1_LENADataProcessing` contains code to extract LENA labels as well as acoustics from `.wav` and `.its` files (MATLAB, Bash, and R). Code in this directory also generates a metadata file for the LENA data. <ins>ALL code in this directory require access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>, since access to this data is restricted. The final processed data obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
 
-`A1_LENADataProcessing` contains code to extract LENA labels as well as acoustics from `.wav` and `.its` files (MATLAB, Bash, and R). Code in this directory also generates a metadata file for the LENA data. Files with prefixes A1-A7 require access to data that has potentially identifying information and hence, is only provided to orient the reader, since access to this data is restricted. The final processed data obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
+- `A2_HUMLabelDataCleanUp` contains code to clean up human listener annotated data (R, MATLAB, Bash, and Perl). <ins>ALL code in this directory require access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>.  
 
-`A2_HUMLabelDataCleanUp` contains code to clean up human listener annotated data (R, MATLAB, Bash, and Perl). Data required to execute scripts in this directory as well as all output files contain potentially identifying information. As such, these data/files are not shared publicly and the code is only provided to orient the reader.  
+- `A3_HUMLabelDataProcessing` contains code (MATLAB) to extract human listener labels and acoustics of labelled vocalisations from cleaned-up human listener annotation files (`.eaf` files). Code in `A2_HUMLabelDataCleanUp` and `A1_LENADataProcessing` MUST be executed before executing code in this directory. If you have cleaned up `.eaf` files, you can also work directly with those in lieu of executing code in `A2_HUMLabelDataCleanUp`. <ins>`A1_IdOverlapAndFilesWErrors.m` within this directory requires access to data that has potentially identifying information and hence, is only provided to orient the reader</ins>, since access to this data is restricted. All outputs obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
 
-`A3_HUMLabelDataProcessing` contains code (MATLAB) to extract human listener labels and acoustics of labelled vocalisations from cleaned-up human listener annotation files (`.eaf` files). Code in `A2_HUMLabelDataCleanUp` and `A1_LENADataProcessing` MUST be executed before executing code in this directory. If you have cleaned up `.eaf` files, you can also work directly with those in lieu of executing code in `A2_HUMLabelDataCleanUp`. The final processed data obtained from the pipeline in this directory can be found in the [OSF repository](https://osf.io/5xp7z/) associated with this project.
+- `A4_DataAnalysis` contains code (R, MATLAB) to analyse data presented in the Burstiness paper and associated supplementary file. <ins>ALL code in this directory can be executed with data provided in the project's OSF repository</ins>. 
 
-`A4_DataAnalysis` contains code (R, MATLAB) to analyse data presented in the Burstiness paper and associated supplementary file. 
-
-`A5_Plotting` contains code (MATLAB) to generate plots presented in the Burstiness paper and associated supplementary file.
+- `A5_Plotting` contains code (MATLAB) to generate plots presented in the Burstiness paper and associated supplementary file. <ins>ALL code in this directory can be executed with data provided in the project's OSF repository</ins>.
 
 ##
+
 Please make sure that all paths are correct before executing scripts. 
 
 To the best of the author's knowledge, lines of code where paths might need changing or other important notes are present have been demarcated by `%-------------------------------------------` (in MATLAB) or `#########################################################` (in R) above and below the block of code/comments that require the reader's attention. 
