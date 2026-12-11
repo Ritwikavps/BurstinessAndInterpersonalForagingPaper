@@ -11,15 +11,15 @@ clear; clc
 % ages other than 3, 6, 9, and 18 months. 
 
 %read in LENA day-long metadata
-Basepath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/';
-LdayMetaDataPath = strcat(Basepath,'Data/MetadataFiles/');
+[BasePath,~,~] = GetPathsForData(); %Get paths
+LdayMetaDataPath = strcat(BasePath,'MetadataFiles/');
 cd(LdayMetaDataPath)
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string, so get options to read the file
 opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is read in as string
 LdayMetadataTab = readtable('MergedTSAcousticsMetadata.csv',opts); %read in file with updated options
 
 %read in LENA segemnts (with time series and label info for all LENA segment types)
-LdaySegmentsPath = strcat(Basepath,'Data/LENAData/A2_Segments/');
+LdaySegmentsPath = strcat(BasePath,'LENAData/A2_Segments/');
 cd(LdaySegmentsPath)
 LdaySegs = dir('*_Segments.csv');
 
@@ -120,7 +120,7 @@ RecLvlSegNumStatsTab = table(UniqSegs,MeanNumSegs_RecLvl,StdNumSegs_RecLvl,Media
 RecLvlSegNumStatsTab.Properties.VariableNames = {'SegmentLabels','MeanNum','StdDevNum','MedianNum','MaxNum','MinNum','TotNum_DataLvl'};
 
 %destination to write
-Destinationpath = strcat(Basepath,'Data/ResultsTabs/DataDescriptionSummaries/');
+Destinationpath = strcat(BasePath,'ResultsTabs/DataDescriptionSummaries/');
 cd(Destinationpath)
 writetable(SegLvlDurStatsTab,'LdaySegmentLevelDurationSummaryStats_No0IviMerge.csv')
 writetable(RecLvlSegNumStatsTab,'LdayRecDayLevelSegmentNumsSummaryStats_No0IviMerge.csv')

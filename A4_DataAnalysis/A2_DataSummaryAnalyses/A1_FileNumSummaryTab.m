@@ -1,16 +1,19 @@
 clear; clc
 
-%Ritwika VPS, Sep 2024; This script gets basic summary numbers: number of total recordings for each dataset (LENA day long, LENA/hum labelled 5 min)
+%RV, Sep 2024; This script gets basic summary numbers: number of total recordings for each dataset (LENA day long, LENA/hum labelled 5 min)
 % and number of infants that have 3 annotated 5-min sections.
 
+%Get paths
+[BasePath,~,~] = GetPathsForData();
+
 %Get metadata file
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles/'); %go to required directory
+cd(strcat(BasePath,'MetadataFiles/')); %go to required directory
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string, so get options to read the file
 opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is read in as string
 MetadataTab = readtable('MergedTSAcousticsMetadata.csv',opts); %read in file with updated options
 
 %Get metadata files: validation data
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles')
+cd(strcat(BasePath,'MetadataFiles/')); %go to required directory
 opts = detectImportOptions('ValDataMergedTSMetaDataTab.csv'); %make sure to read in infant code as string, so get options to read the file
 opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is read in as string
 ValdataMetadataTab = readtable('ValDataMergedTSMetaDataTab.csv',opts); %read in file with updated options

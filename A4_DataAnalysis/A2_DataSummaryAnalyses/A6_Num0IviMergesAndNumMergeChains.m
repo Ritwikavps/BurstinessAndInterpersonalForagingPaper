@@ -6,9 +6,8 @@ clear; clc
 % unmerged vocs, that would be counted as 3 merge events re: numbers in the merge count files in the metadata files.
 % 
 % Merge chains, as defined here, is when more than 2 vocs are merged into one. We output a vector containing the number of vocs in each such merge chain, for each merge chain event.
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
+
+[BasePath,~,~] = GetPathsForData(); %Get paths
 
 %Get metadata files with by-file info about merge events (where one merge event is when 2 vocs are merged, so a chain of 4 vocs getting merged into 1 final voc would have 3 merge events).
 cd(strcat(BasePath,'MetadataFiles/'));

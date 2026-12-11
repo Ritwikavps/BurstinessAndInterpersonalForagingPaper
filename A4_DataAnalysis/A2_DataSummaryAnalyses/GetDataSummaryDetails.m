@@ -1,4 +1,4 @@
-%Ritwika VPS, Oct 2024: 
+%RV, Oct 2024: 
 % Functions to get summary numbers from data (eg. total number and duration of vocs in each recording for each dataset: LENA day long, LENA 5 min, Hum 5 min).
 % The summary numbers are: 
 %           - Total number of vocs in each file + breakdown by type and age + mean number of total vocs and each type voc (overall and by age); and

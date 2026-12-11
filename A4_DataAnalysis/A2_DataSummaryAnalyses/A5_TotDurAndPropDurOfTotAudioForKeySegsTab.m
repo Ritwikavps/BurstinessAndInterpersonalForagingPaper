@@ -1,9 +1,10 @@
 clear; clc
 
-%Ritwika VPS; This script outputs total duration of files (day-long or validation) and the total proprtion of time occupied by target segments (CHNSP, CHNNSP, AN), all in hours 
+%RV; This script outputs total duration of files (day-long or validation) and the total proprtion of time occupied by target segments (CHNSP, CHNNSP, AN), all in hours 
 % (and in percent of total for target segments
 
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/DataDescriptionSummaries')
+[BasePath,~,~] = GetPathsForData(); %Get paths
+cd(strcat(BasePath,'ResultsTabs/DataDescriptionSummaries/')); %go to required directory
 
 %load structures and assign names, as well as read in relevant tables
 load('LdaySegsDurStruct_No0IviMerged.mat'); %LENA day-long data
@@ -98,5 +99,5 @@ TotKeySegDur_hr = [LdayTotKeySegs_s/60/60 ; L5minTotKeySegs_s/60/60; H5minTotKey
 PercKeySegDurInTotAudio = TotKeySegDur_hr./TotAudioDur_hr*100;
 
 OpTab = table(DataType,TotAudioDur_s,TotAudioDur_hr,TotKeySegDur_s,TotKeySegDur_hr,PercKeySegDurInTotAudio);
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles')
+cd(strcat(BasePath,'MetadataFiles/')); %go to required directory
 writetable(OpTab,'TotAudioLengthAndKeySegPropDur.csv')

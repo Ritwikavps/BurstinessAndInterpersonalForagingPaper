@@ -1,11 +1,10 @@
 clear; clc
 
-%Ritwika VPS
+%RV
 %This script computes the number of yes, no, and NA responses (NA voctype onset within response window OR IEI less than repsonse window), for each response window, for CHNSP and AN vocs,
 % and expresses the percent of total IEIs excluded as a result of NA response thresholds.
 
-%set base path
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/';
+[BasePath,~,~] = GetPathsForData(); %Get paths
 
 StrForPaths = {'LENA','LENA5min','H','H_ChildDirANOnly'}; %the strings for paths to the files
 StrForFiles = {'LENA','LENA5min','Hum','ChildDirANOnly_Hum'}; %the strings to read in files
@@ -19,7 +18,7 @@ end
 
 %go through the different paths, read in files, get numbers, etc. 
 for i = 1:numel(StrForPaths) %i indexes the data type
-    CurrPath = strcat(BasePath,'ResponseEffect_w_CurrPrevStSizeControl_',StrForPaths{i},'/'); %get current path
+    CurrPath = strcat(BasePath,'ResultsTabs/ResponseAnalyses/','ResponseEffect_w_CurrPrevStSizeControl_',StrForPaths{i},'/'); %get current path
     cd(CurrPath) %go to ucrrent path
 
     for j = 1:numel(ResponseType) % go through response types 9indexed by j)
@@ -126,14 +125,14 @@ TxtBoxTxt = GetValDataPlots(axes1,Resps,Num_Y_Resp,Num_N_Resp,Num_NA_Resp,NumIVI
 
 hold(axes1,'off');
 set(axes1,'FontName','Helvetica Neue','FontSize',24,'XGrid','on','XLimitMethod','tight','XMinorGrid','on','XMinorTick','on','XTick',[0.5 2 4 6 8 10],...
-    'YGrid','on','YLimitMethod','tight','YMinorGrid','on','YMinorTick','on','YScale','log','YTick',[0.02 0.05 0.1 0.25 0.5 1],'ZLimitMethod','tight');
+    'YGrid','on','YLimitMethod','tight','YMinorGrid','on','YMinorTick','on','YScale','linear','YTick',[0 0.2 0.4 0.6 0.8 1],'ZLimitMethod','tight');
 legend({'Y response, L (5min)','N response, L (5min)','NA response, L (5min)', ...
     'Y response, H (5min; All Ad)','N response, H (5min; All Ad)','NA response, H (5min; All Ad)',...
     'Y response, H (5min; T-Ad)','N response, H (5min; T-Ad)','NA response, H (5min; T-Ad)'},...
     'Position',[0.263410596026491 0.849625184723082 0.595033112582781 0.135687732342007],'NumColumns',3)
 annotation(figure1,'textbox',[0.00132275132275129 0.00105761316872205 0.0909391534391534 0.0308641975308642],'String',TxtBoxTxt);
 
-
+ 
 RespInd = 2; %Plot: CHNSP Resp to AN; index: 2 (for CHNSP resp to AN). These are AN vocalisers.
 
 axes2 = axes('Parent',figure1,'Position',[0.603829160530191 0.162128712871287 0.388070692194403 0.652216857488216]); hold(axes2,'on');
@@ -150,7 +149,7 @@ TxtBoxTxt = GetValDataPlots(axes2,Resps,Num_Y_Resp,Num_N_Resp,Num_NA_Resp,NumIVI
 
 hold(axes2,'off');
 set(axes2,'FontName','Helvetica Neue','FontSize',24,'XGrid','on','XLimitMethod','tight','XMinorGrid','on','XMinorTick','on','XTick',[0.5 2 4 6 8 10],...
-    'YGrid','on','YLimitMethod','tight','YMinorGrid','on','YMinorTick','on','YScale','log','YTick',[0.02 0.05 0.1 0.25 0.5 1],'ZLimitMethod','tight');
+    'YGrid','on','YLimitMethod','tight','YMinorGrid','on','YMinorTick','on','YScale','linear','YTick',[0 0.2 0.4 0.6 0.8 1],'ZLimitMethod','tight');
 annotation(figure1,'textbox',[0.916005291005289 0.00168587105624242 0.0909391534391534 0.0308641975308642],'String',TxtBoxTxt);
 
 
@@ -205,7 +204,7 @@ function [TxtBoxTxt] = GetValDataPlots(Axes,Resps,Num_Y_Resp,Num_N_Resp,Num_NA_R
     plot(Resps,Num_N_Resp{DataTypeInd,RespInd}/NumIVIs(DataTypeInd,RespInd),'Marker',MkrType,'LineWidth',LineWdth,'Color',Clrs(2,:),'LineStyle',LineType,MarkerSize=MkrSz);
     plot(Resps,Num_NA_Resp{DataTypeInd,RespInd}/NumIVIs(DataTypeInd,RespInd),'Marker',MkrType,'LineWidth',LineWdth,'Color',Clrs(3,:),'LineStyle',LineType,MarkerSize=MkrSz);
     ylabel('Fraction of IEIs'); xlabel('Response window, T_{resp} (s)'); 
-    xlim(Axes,[0.2 10.2]); ylim(Axes,[0.02 1]); 
+    xlim(Axes,[0.2 10.2]); ylim(Axes,[0 1]); 
     
     TxtBoxTxt = strcat(ResponseType{RespInd});
 end

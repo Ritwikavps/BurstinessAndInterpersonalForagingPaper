@@ -1,12 +1,12 @@
 clear; clc
 
-%Ritwika VPS, Sep 2024; This script gets basic summary numbers: 
+%RV, Sep 2024; This script gets basic summary numbers: 
 % total num and duration of vocs for each dataset and breakdown by number of voc types, etc.
 % Also get this info for validation data saved in a structure (which is a lil redundant given the table, but still nice to have that info similar to Lday data).
 
 %Get metadata files: LENA day long data
-Basepath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
-cd(strcat(Basepath,'MetadataFiles/')); %go to required directory
+[BasePath,~,~] = GetPathsForData(); %Get paths
+cd(strcat(BasePath,'MetadataFiles/')); %go to required directory
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string, so get options to read the file
 opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is read in as string
 LdayMetadataTab = readtable('MergedTSAcousticsMetadata.csv',opts); %read in file with updated options
@@ -17,19 +17,19 @@ opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is
 ValMetadataTab = readtable('ValDataMergedTSMetaDataTab.csv',opts); %read in file with updated options
 
 %LENA daylong data info
-Lday_Path = strcat(Basepath,'LENAData/A8_NoAcoustics_0IviMerged_LENA/');
+Lday_Path = strcat(BasePath,'LENAData/A8_NoAcoustics_0IviMerged_LENA/');
 Lday_DirStr = '*_LENA.csv'; %the string to use to dir LENA day-long files
 cd(Lday_Path); 
 LdayDir = dir(Lday_DirStr);
 
 %LENA 5 min files
-L5min_Path = strcat(Basepath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A10_NoAcoustics_0IviMerged_L5min/');
+L5min_Path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A10_NoAcoustics_0IviMerged_L5min/');
 L5min_DirStr = '*LENA5min.csv';
 cd(L5min_Path);
 L5minDir = dir(L5min_DirStr);
 
 %Human-listener labelled data, all adult vocs included.
-H5minAllAdPath = strcat(Basepath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A9_NoAcoustics_0IviMerged_Hum/');
+H5minAllAdPath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A9_NoAcoustics_0IviMerged_Hum/');
 H5minAllAd_DirStr = '*0IviMerged_Hum.csv';
 cd(H5minAllAdPath);
 H5minAllDir = dir(H5minAllAd_DirStr);
@@ -37,11 +37,11 @@ H5minAllDir = dir(H5minAllAd_DirStr);
 DatasetType = {'Lday';'L5min';'H5min-AllAd'}; %list of the data sets 
 DataDir = {LdayDir,L5minDir,H5minAllDir};
 AgeMonth = [3 6 9 18]'; %infant age
-DestinationPath = strcat(Basepath,'ResultsTabs/DataDescriptionSummaries/');
+DestinationPath = strcat(BasePath,'ResultsTabs/DataDescriptionSummaries/');
 
 %Human-listener labelled data, only infant-directed adult vocs as adult. We only need the summary stats for this cuz the detailed tables (saved as excel sheets)
 % are broken down by annotation as well, so it is simply a matter of logical indexing to get the TAd details.
-H5minTAdPath = strcat(Basepath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly/');
+H5minTAdPath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly/');
 H5minTAd_DirStr = '*ChildDirANOnly_Hum.csv';
 cd(H5minTAdPath);
 H5minTAdDir = dir(H5minTAd_DirStr);
