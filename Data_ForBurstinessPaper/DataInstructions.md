@@ -4,4 +4,4 @@ Please download the OSF project/repository associated with this GitHub repositor
 
 For data organisation for this project, see `Metadata_CodeAndFiles.xlsx/.pdf`. 
 
-You may choose to keep or delete this `README` after. 
+You may choose to keep or delete this `DataInstructions` file after. 
