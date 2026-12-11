@@ -1,6 +1,6 @@
 clear; clc
 
-%Ritwika VPS, June 2024, UCLA Comm
+%RV, June 2024
 %Reliability code: this script estimates reliability measures between human-listener labelled 5 minute sections and corresponding LENA sections, by computing the following metrics:
 % false alarm rate, miss rate, confusion rate, identification error rate, precision, and recall, per Cristia et al, 2021. Note that we use 1 ms frames as opposed to Cristia et al's 
 % 10 ms frames, because the human listener labels are determined to 0.001 seconds.
@@ -31,9 +31,7 @@ clear; clc
         % listener. Note that every row sums to 1. 
     % Also note that for precision and recall, the numerator remains the same, and it is the denominator that changes.
 %-------------------------------------------------------------------------------------------------------------------------
-% ----------------------------------------------------------
-%CHANGE PATHS AND INPUT STRINGS ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/'; %set base path
+[BasePath,~,~] = GetPathsForData(); %Get paths
 UnannotatedFiles = readtable(strcat(BasePath,'MetadataFiles/FilesWithUnannotatedSections.csv')); %read in file with info about unannotated sections
 CodingSheet = readtable(strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/FNSTETSimplified.csv')); %read in coding spreadsheet
 MetaData = readtable(strcat(BasePath,'MetadataFiles/MergedTSAcousticsMetadata.csv'));

@@ -1,6 +1,6 @@
 function [OpTab,NumAnnotSecs] = Get1msVocChunks(InputTab,CodingSubsheet,WarningOnOrOff,ErrorCheck)
 
-%Ritwika VPS, Jun 2024
+%RV, Jun 2024
 %thsi function takes in the input table (with human or LENA speaker labels and onsets/offsets) as well as the portion of the coding spreadsheet relevant to the file, and
 %makes everything in 1 ms increments +  adds 1 ms frames of NA speaker labels in between (for unlabelled portions in the case of human listener labels, and all other label
 % types which we are not considering in our study, in the case of LENA labels. For the latter case, this includes labels such as SIL, OLN, MAF, CXN, etc.).
