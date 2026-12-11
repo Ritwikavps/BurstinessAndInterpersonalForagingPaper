@@ -14,4 +14,4 @@ This directory contains all pre-processing code used to prepare LENA data for an
 
 `A7_MergingSubrecsFromDeletions.m` merges sub-recordings resulting from deletions (which are separate files in the raw `.its` data, indicated by suffixes `a`, `b`, etc) but are from the same recording day for an infant into a single file. Also identifies sub-recordings from deletions and incorporates that information (similar to A6). Requires `GetSectionNumVec.m`.
 
-For more specific details, please read comments about paths and other notes in the files before executing them. 
+For more specific details, please read comments and other notes in the files before executing them. 
