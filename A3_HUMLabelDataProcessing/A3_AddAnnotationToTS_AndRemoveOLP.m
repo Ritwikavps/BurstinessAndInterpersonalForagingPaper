@@ -1,28 +1,25 @@
 clear; clc
 
-%ritwika VPS, August 2022; updated Dec 2023
+%RV, August 2022; updated Dec 2023
 
 %This script does the following:
     % -adds back annotation tags (T, U, N for adult vocs; R, X, C, L for infant vocs) to the csv files with time series and acoustics info
     % -recasts speaker labels as CHN and CHNNSP
     % -removed vocs (or sub-vocs) that are tagged as OLP, and retain only the sub-vocs are non-overlapping, when part of a voc overlaps with part or all of other voc(s).
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------  
-%CHANGE PATHS AND STRINGS INSIDE FUNCTION CALL AS NECESSARY.
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp';
-
-LabelswVocIndPath = strcat(BasePath,'/A3_HlabelsOlpProcessed/');
-TSpath = strcat(BasePath,'/A4_HlabelTS_OlpProcessed/');
-VocStitchPath = strcat(BasePath,'/A2_HlabelCsvFiles/'); %this is the path with the unprocessed .csv files, so we can check all vocs have
+%Get paths
+[BasePath,~,~] = GetPathsForData();
+LabelswVocIndPath = strcat(BasePath,'/HUMLabelData/A2_HUMLabelData_PostCleanUp/A3_HlabelsOlpProcessed/');
+TSpath = strcat(BasePath,'/HUMLabelData/A2_HUMLabelData_PostCleanUp/A4_HlabelTS_OlpProcessed/');
+VocStitchPath = strcat(BasePath,'/HUMLabelData/A2_HUMLabelData_PostCleanUp/A2_HlabelCsvFiles/'); %this is the path with the unprocessed .csv files, so we can check all vocs have
 % OLP processed and reconstituted correctly.
-destinationpath = strcat(BasePath,'/A5_HlabelTS_OlpRemoved/');
+destinationpath = strcat(BasePath,'/HUMLabelData/A2_HUMLabelData_PostCleanUp/A5_HlabelTS_OlpRemoved/');
 
 %go to directory that has labels w/ voc index and annotation tags, and dir
 cd(LabelswVocIndPath); LabelswVocIndFiles = dir('*_OlpProc.csv');
 
 %go to directory with time series and dir
 cd(TSpath); TSfiles = dir('*_TSOlpProc.csv');
-%---------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
 
 %first check that the number of TSfiles and the number of label files are the same, and then, that all TSfiles have a corresponding Label file and vice-vers
 if numel(TSfiles) ~= numel(LabelswVocIndFiles)

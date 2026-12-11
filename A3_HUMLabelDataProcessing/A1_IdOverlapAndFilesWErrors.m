@@ -1,8 +1,8 @@
 clearvars; clc
 
-%Ritwika VPS, UCLA; July 2022
+%RV; July 2022
 
-%Updated June 2023, post the clean-up effort by Ritwika and Jeffrey in May 2023
+%Updated June 2023, post the clean-up effort by RV and JM in May 2023
 % Prior to this clean-up effort, there were files which contained errors (see relevnt directory; A2_HUMLabelDataCleanUp), so it was necessary to exclude those files, 
 % and so, this script contained some code to do that. Post- the May 2023 clean-up effort, this is no longer necessary, and I have removed those portions of code, and 
 % am leaving this note here to sort of point to the fact that extensive data cleanup has been performed, and also, in case the need to add similar portions of code 
@@ -13,14 +13,12 @@ clearvars; clc
 % As of now, this script checks if there are overlapping vocalisations, splits overlapping vocs into non-overlapping sub-vocs where possible, and
 % otherwise tags those vocs as overlapping so they are not used in acoustic analysis
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%set BasePath and working directory; CHNAGE PATH AS NECESSARY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/';
-WorkingDir = strcat(BasePath,'A2_HlabelCsvFiles/');
+%set BasePath and working directory; 
+[BasePath,~,~] = GetPathsForData();
+WorkingDir = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A2_HlabelCsvFiles/');
 cd(WorkingDir)
 FilesToProc = dir('*.csv'); %Now read in human listner labelled data and id and process overlaps
-DestinationPath = strcat(BasePath,'A3_HlabelsOlpProcessed/'); %File path to save files post processing for overlaps
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DestinationPath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A3_HlabelsOlpProcessed/'); %File path to save files post processing for overlaps
 
 %The basic idea is to pick out all CHN and AN vocs, sort them by start time into a single table, index each voc with a sequential index (1, 2, 3....), identify
 % and flag overlapping vocs (see below; utilises user-defined function), and chop up all overlapping vocs into overlapping and non-overlapping sub-vocs while
@@ -46,11 +44,9 @@ for i = 1:numel(FilesToProc) %go through the listof files to work on
     i
 
     HlabelTab = readtable(FilesToProc(i).name,'Delimiter',','); %read table
-    %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
     FnameToSave = strcat(DestinationPath,regexprep(FilesToProc(i).name,'.csv',''),'_OlpProc.csv'); %filename (and path) to save .csv files after 
     %processing overlaps; %CHANGE STRINGS INSIDE FUNCTION CALL TO MATCH ANY CHANGES IN FILENAMING CONVENTIONS
-    %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+    
     %Get Inf Voc type and Adult Utt dir portion of the table to generate relevant voc data table
     NewSubTable = HlabelTab(contains(HlabelTab.TierTypeVec,{'Infant Voc Type','Adult Utterance'},'IgnoreCase',true),:);
     
@@ -113,12 +109,8 @@ OlpSummaryTab.Properties.VariableNames = {'CHNSP','CHNNSP','AN'}; %add col names
 RowNamesTab = array2table({'Num. Full Olp','Num. Partial Olps','Tot. Num. Vocs Pre-Olp Process','Tot. Num. Vocs Post-Olp Process',...
                             'Tot. Duration of Vocs Pre-Olp Process','Tot. Duration of Vocs Pre-Olp Process','Diff in Duration of Vocs Pre and Post-Olp Process'}');
 OlpSummaryTab = [RowNamesTab OlpSummaryTab]; %add to table
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles')
+cd(strcat(BasePath,'MetadataFiles/'))
 writetable(OlpSummaryTab,'OlpSummaryNumbers.csv')
-
-
-
-
 
 %-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 %Functions used

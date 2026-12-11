@@ -1,12 +1,11 @@
 clear; clc
 
-%Ritwika VPS, July 2022; updated Dec 2023;
+%RV, July 2022; updated Dec 2023;
 
 %This script zscores the LENA- and human-listener labelled dataset (CHN and AN data z-scored together), and puts them back together.
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHANGE PATHS ACCORDINGLY
-BasePath =  '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
+%Get paths
+[BasePath,~,~] = GetPathsForData();
 destinationpath_Hum = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A7_HlabelTS_Zscored/');
 destinationpath_LENA = strcat(BasePath,'LENAData/A7_ZscoredTSAcousticsLENA/');
 
@@ -15,7 +14,6 @@ LENA_TSpath = strcat(BasePath,'LENAData/A6_AcousticsTSJoinedwPauses/');  cd(LENA
 LENA_TSfiles = dir('*_AcousticsTSJoined.csv');
 Hum_TSpath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A6_TSwSubrecsMerged/');  cd(Hum_TSpath); %human listener-labelled data
 Hum_TSfiles = dir('*_TSSubrecMerged.csv');
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 dB_ChnAn = []; logf0_ChnAn = []; logDur_ChnAn = []; %Initialise vectors to store dB, f0, and duration values to zscore all together
 C_zdB = cell(numel(LENA_TSfiles) + numel(Hum_TSfiles),1);  C_zlogf0 = cell(numel(LENA_TSfiles) + numel(Hum_TSfiles),1); %Cell arrays for z-scored values

@@ -1,7 +1,7 @@
 function getacousticsTS_HUMlabel(AnnotFile,wavFileDir,wavfilebase,outFile,speakers)
 
 %original author:Anne S. Warlaumont
-%adapted by: Ritwika VPS, Dec 2021
+%adapted by: RV, Dec 2021
 
 % Before running this program, run the "getIndividualAudioSegmentsHUMLabel.m" program. This program will run on the audio segments you created with that program.
 %

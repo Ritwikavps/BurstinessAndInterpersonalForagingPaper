@@ -1,25 +1,21 @@
 clear; clc
 
-%Ritwika VPS
+%RV
 %Dec 2021
 %Code to %-run getIndividualAudioSegments.m on each .wav file in the LENAExports folder's subfolders; 
          %-to run getAcousticsTS for human labelled data
          %-to delete all the small wave files from getIndividualAudioSegmentsHUMlabel.m after each iteration so memory isn't cluttered
 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------         
-%get .wav files to process acoustics for the annotated vocs' CHANGE PATHS AS NECESSARY
-WAVfolderpath = '/Users/ritwikavps/Library/CloudStorage/Box-Box/IVFCR Study/LENAExports_Renamed/';%path for folders with .wav files
+%get .wav files to process acoustics for the annotated vocs': %BasePath is the working data folder for the project, WAVfolderpath is path for folders with .wav files,
+%and TempWavFileDir is where the mini .wav file clips are temporarily stored during processing.
+[BasePath,WAVfolderpath,TempWavFileDir] = GetPathsForData(); 
 cd(WAVfolderpath)
 WAVdir = dir('*'); %get all files and folders
 N = setdiff({WAVdir([WAVdir.isdir]).name},{'.','..'}); %get all folders ONLY except the . and .. folders
 
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/'; %set base path
-AnnotFilepath = strcat(BasePath,'A3_HlabelsOlpProcessed/'); %specifuy paths for csv files with annotation info
+AnnotFilepath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A3_HlabelsOlpProcessed/'); %specifuy paths for csv files with annotation info
 cd(AnnotFilepath)
 S = dir('*_OlpProc.csv'); %get all relevant files
-
-wavFileDir = '/Users/ritwikavps/Downloads/TempWavFiles/'; %directory to store temp wav files
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 %Now, we go through the annotated eaf files one by one, match to corresponding wav files, and get acoustics. 
 for i = 1:numel(S) 
@@ -51,7 +47,8 @@ for i = 1:numel(S)
 %     %------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    TSfile = strcat(BasePath,'A4_HlabelTS_OlpProcessed/',fileroot,'_TSOlpProc.csv'); %get TS file name; CHANGE PATHS AND STRINGS INSIDE FUNCTION CALL AS NECESSARY.
+    TSfile = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A4_HlabelTS_OlpProcessed/',fileroot,'_TSOlpProc.csv'); 
+    %get TS file name; CHANGE STRINGS INSIDE FUNCTION CALL AS NECESSARY.
     %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     if strcmp(WAVfilename,'0056_000305b.wav') %this is to account for these two .wav filenames that don't quite match
@@ -63,7 +60,7 @@ for i = 1:numel(S)
     if (isfile(WAVfilename) == 1) && (isfile(TSfile) == 0) %if wave file exists and if TSfile does not exist in final folder, continue
 
         bigWavFile = strcat(WAVfilepath,'/',WAVfilename); %get wave file name with path
-        OutFileBase = strcat(wavFileDir,fileroot);
+        OutFileBase = strcat(TempWavFileDir,fileroot);
         buffer = 0; %0 is the buffer value we want
         speakers = {'CHN','AN','OLP'}; %These are the speaker types we want; the OLP is just so that the vocs or subvocs tagged as OLP won't be thrown out in the TS file, 
         % so we can reconstitute the non-chopped up vocs without issue
@@ -76,18 +73,19 @@ for i = 1:numel(S)
         %define function inputs for getacousticsTS_HUMlabel
         wavfilebase = fileroot;
         %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-        outFile = strcat(BasePath,'TempTS/',fileroot,'_TSOlpProc.csv'); %Note that TempTS is a temporaru directory I have created so there is a place to put the TS files
+        outFile = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/TempTS/',fileroot,'_TSOlpProc.csv'); 
+        %Note that TempTS is a temporaru directory I have created so there is a place to put the TS files
         %before moving them to the final destination. This is so that we can check and make sure that everything is working as intended before moving to the final destination
         %CHANGE PATHS AND STRINGS INSIDE FUNCTION CALL AS NECESSARY.
         %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-        getacousticsTS_HUMlabel(AnnotFile,wavFileDir,wavfilebase,outFile,speakers)
+        getacousticsTS_HUMlabel(AnnotFile,TempWavFileDir,wavfilebase,outFile,speakers)
 
         %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-        %once complete, move file to TimeSeries folder (final destination); CHANGE PATHS AND STRINGS INSIDE FUNCTION CALL AS NECESSARY.
-        movefile(outFile,strcat(BasePath,'A4_HlabelTS_OlpProcessed/'));
+        %once complete, move file to TimeSeries folder (final destination); CHANGE STRINGS INSIDE FUNCTION CALL AS NECESSARY.
+        movefile(outFile,strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A4_HlabelTS_OlpProcessed/'));
 
         %delete all the small wavefiles created
-        which_dir = '/Users/ritwikavps/Downloads/TempWavFiles/';
+        which_dir = TempWavFileDir;
         filestr = strcat(which_dir,fileroot,'*.wav');
         %----------------------------------------------------------------------------------------------------------------------------------------------------------------------
         dinfo = dir(filestr); %get all contents for the specific file name root

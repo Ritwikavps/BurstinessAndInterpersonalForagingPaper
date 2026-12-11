@@ -1,6 +1,6 @@
 function [TableWithOverlapProcessed] = GetNonOverlapVocs(SortedSubTable,OverLapFlag)
 
-%Ritwika VPS, July 2022, UCLA
+%RV, July 2022
 
 %Function To cut up vocs with overlap into non-overlapping chunks
 

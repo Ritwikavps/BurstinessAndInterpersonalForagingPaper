@@ -1,18 +1,18 @@
 clear; clc
 
-%Ritwika VPS, July 2022; updated Dec 2023
+%RV, July 2022; updated Dec 2023
 
 %This script joins together 5 min sections files that are from the same day-long recording, and identifies data with its own section number.
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------  
-%define paths, etc. CHANGE PATHS AND STRINGS IN FUNCTION CALLS AS NECESSARY
+
+%Get paths
+[BasePath,~,~] = GetPathsForData();
 
 %we also make note of files that have more or less than three 5-min sections annotated, then we check this against the coding spreadsheet to see if the not-equal-to three
 % 5-min sections is built into the coding spreadsheet for that file or not. 
 %first, read in coding spreadsheet. This has info about which 5-minite sections were intended to be annotated from each day-long recording.
-cd '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/'
+cd(strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/'));
 CodingSheet = readtable('FNSTETSimplified.csv');
 
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
 destinationpath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A6_TSwSubrecsMerged/');
 
 %go to folder with Acoustics data (overlaps processed for acouistics and then vocs stitched back together + with annotation tags, and get relevant files.
@@ -25,7 +25,6 @@ for i = 1:numel(TSFiles)
     FnRoot{i,1} = regexprep(strrep(TSFiles(i).name,'_TS_OlpRemoved.csv',''),'[a-z]+','');
     FnRoot_wSubRecInfo{i,1} = strrep(TSFiles(i).name,'_TS_OlpRemoved.csv','');
 end
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------  
 
 %Get unique file name roots, so all the files with the same file root but are from different subrecs (indicated by suffixes a, b, etc) can be merged
 U_FnRoot = unique(FnRoot); 

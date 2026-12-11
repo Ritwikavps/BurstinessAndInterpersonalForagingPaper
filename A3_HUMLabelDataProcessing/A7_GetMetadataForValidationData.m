@@ -1,26 +1,27 @@
 clear; clc
 
-%Ritwika VPS; Dec 2024; metadata for human-listener labelled data
+%RV; Dec 2024; metadata for human-listener labelled data
 % (This script -- and this metadata file -- should have been written ages ago, but I never got around to it before this, which is why code from before this point extracts the info that 
 % should have been in a validation data metadata file extracts that info in-script).
 
+%Get paths
+[BasePath,~,~] = GetPathsForData();
+
 %Get Lena day-long metadata file
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles/'); %go to required directory
+cd(strcat(BasePath,'MetadataFiles/')); %go to required directory
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string, so get options to read the file
 opts = setvartype(opts, 'InfantID', 'string'); %set up opts so that infant id is read in as string
 MetadataTab = readtable('MergedTSAcousticsMetadata.csv',opts); %read in file with updated options
 
 %read in list of LENA 5 min files
 %(Reading in both the LENA 5 minute data and the human listener labelled 5 min data is simply a check).
-L5min_Path = ...
-  '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/A8_MatchedLENAZscoreSections/';
+L5min_Path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A8_MatchedLENAZscoreSections/');
 L5min_DirStr = '*_MatchedLENA_ZscoreTS.csv';
 cd(L5min_Path)
 L5minDir = dir(L5min_DirStr);
 
 %read in list of Human-listener labelled data (all adult vocs included, by default).
-H5min_Path = ...
-    '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/A7_HlabelTS_Zscored/';
+H5min_Path = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A7_HlabelTS_Zscored/');
 H5min_DirStr = '*_ZscoredAcousticsTS_Hum.csv';
 cd(H5min_Path)
 H5minDir = dir(H5min_DirStr);
@@ -34,7 +35,7 @@ if ~isequal(L5_MetadataTab,H5_MetadataTab)
 end
 
 %go to directory to write file
-cd('/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/MetadataFiles')
+cd(strcat(BasePath,'MetadataFiles'));
 writetable(H5_MetadataTab,'ValDataMergedTSMetaDataTab.csv') %write metadata file
 
 %----------------------------------------------------------------------------------------------------------------------------------------------------------------------

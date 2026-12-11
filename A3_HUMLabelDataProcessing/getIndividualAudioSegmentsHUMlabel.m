@@ -1,7 +1,7 @@
 function [] = getIndividualAudioSegmentsHUMlabel(AnnotFile,bigWavFile,OutFileBase,buffer,speakers)
 
 % Originally written by:Anne Warlaumont (anne.warlaumont@gmail.com)
-% Adapted by Ritwika VPS, Dec 2021, to use in the extraction of acoustics for 5 minute human labelled data segments, based on the nature of the
+% Adapted by RV, Dec 2021, to use in the extraction of acoustics for 5 minute human labelled data segments, based on the nature of the
 % input files with CHN, AN, and OLP start and end times and human labels that we have
 
 % We already have the start and end times and human label (infant voc type or adult utterance direction, as applicable, as well as OLP labels, after processing 

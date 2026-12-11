@@ -1,6 +1,6 @@
 function [OlpFlag] = DetectOverlap(SortedTable)
 
-%Ritwika VPS, July 2022, UCLA
+%RV, July 2022
 
 %Function to get a flag vector flagging overlapping voc (OlpFlag); this flag vector has the same number of rows as the input table (SortedTable)
 

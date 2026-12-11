@@ -1,18 +1,17 @@
 clear; clc
 
-%Ritwika VPS
+%RV
 %April 2022; updated Dec 2023
 
 %This script picks out corresponding 5 minute sections from LENA data for annotated 5 minute sections per the coding spreadsheet. 
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%CHANGE PATHS ACCORDINGLY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';
+
+%Get paths
+[BasePath,~,~] = GetPathsForData();
 destinationpath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A8_MatchedLENAZscoreSections/'); %path to save files
 LENA_ZscoredTSPath = strcat(BasePath,'LENAData/A7_ZscoredTSAcousticsLENA/'); %path to LENA tables
 Hum_ZscoredTSPath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A7_HlabelTS_Zscored/'); %path to human listener labelled 
 
 CodingSpreadsheet = readtable(strcat(BasePath,'HUMLabelData/A1_HUMLabelData_CleanupPipeline/SummaryCsvAndTxtFiles/FNSTETSimplified.csv')); %read in coding spreadsheet
-%----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 cd(Hum_ZscoredTSPath); HumFiles = dir('*_ZscoredAcousticsTS_Hum.csv'); %read in human listener labelled tables (to see which sections have been annotated and to match start and end times)                                   
 cd(LENA_ZscoredTSPath) %go to LENA path
