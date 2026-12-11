@@ -50,7 +50,7 @@ De-identified time series data and downstream analyses and processing outputs fo
 
 ### Descriptions of directories in this repository
 
-All directories (and sub-directories) in this repository have their own `README` files, with additional details (e.g., which scripts can be executed with the data shared in the project's OSF repository; also see below). The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See below for a broad overview of the contents of each directory.
+All directories (and sub-directories) in this repository have their own `README` files, with additional details (for details on which scripts can be executed with the data shared in the project's OSF repository, see below). The directory names are indexed as A1, A2, etc. to indicate the suggested order to follow. See below for a broad overview of the contents of each directory.
 
 Within each directory, sub-directories and/or files are also indexed with prefixes A1, A2, etc. to indicate the order of execution to follow. Some of these are recommendations but most are necessary because later scripts require outputs from previous scripts. Within directories, files with the prefixes A1, A2, etc. are executables, while all other files are supporting functions. 
 
