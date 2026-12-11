@@ -1,4 +1,4 @@
-#Ritwika VPS
+#RV
 #This script takes data table (PrevStSizeResids_VarsScaleLog_RecDayLvl_IviOnly.csv) with current and previous IVIs and residuals and computes the 
 #lmer results for previous step size betas and intercepts of ther linear regression, for each age, and outputs these results in the table (only 
 #for LENA daylong data). These betas are the same betas we report in the paper. However, this script also provides the intercepts to plot the linear 
@@ -7,9 +7,10 @@
 #The purpose of these outputs is to have plottable data for Fig 1 in main text and associated schematics. 
 
 #load required librarues
-library(lme4); library(lmerTest); library(pracma); library(sjmisc); library(tidyverse)
+library(lme4); library(lmerTest); library(pracma); library(sjmisc); library(tidyverse); library(this.path); 
 
-WorkingDir <- '~/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/ResultsTabs/ResponseAnalyses/'
+BaseDataPath <- readLines(this.path::here('../BaseDataPathConfig.txt'),warn = FALSE)
+WorkingDir <- str_c(BaseDataPath,'ResultsTabs/ResponseAnalyses/')
 setwd(WorkingDir) #set working directory
 ReqTab <- read_csv('PrevStSizeResids_VarsScaleLog_RecDayLvl_IviOnly.csv') #read in table
 ReqTab <- filter(ReqTab, DataType == 'LENA') #filter for LENA data

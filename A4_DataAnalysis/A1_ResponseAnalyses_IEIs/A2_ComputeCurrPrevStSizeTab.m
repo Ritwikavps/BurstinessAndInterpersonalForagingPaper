@@ -1,12 +1,11 @@
 clear; clc
-%Ritwika VPS, UCLA Comm, Sep 2023; updated Dec 2023
+%RV, Sep 2023; updated Dec 2023
 
 % This script and associated functions take vocalisation data, compute response recived or not for a specified response interval, and output 
 % current step size, previous step size, whether current step is WOR or WR, and writes the table for further statsitical analyses
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';%This is the base path to the google drive folder that may undergo change
+%Get paths
+[BasePath,~,~] = GetPathsForData();
 %read in table with .its file details
 cd(strcat(BasePath,'MetadataFiles/'));
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string

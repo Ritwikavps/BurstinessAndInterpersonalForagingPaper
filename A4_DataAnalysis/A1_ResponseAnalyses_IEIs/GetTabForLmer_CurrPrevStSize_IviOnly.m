@@ -1,6 +1,6 @@
 function [CurrPrevStepSizeTab_Agg] = GetTabForLmer_CurrPrevStSize_IviOnly(ZscoreDir, ResponseWindow_s, SpkrType, OtherType, NAType, StringToRemoveFromFname, MetadataTab)
 
-%Ritwika VPS, UCLA Comm, Sep 2023
+%RV, Sep 2023
 
 %This script and associated functions will analyse infant and adult step sizes and get current and prev step size info + WR/WOR info, age, infant
 %ID, and put it into a single table for further statistical analyses.

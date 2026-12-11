@@ -1,6 +1,6 @@
 clear; clc
 
-%Ritwika VPS; June 2024
+%RV; June 2024
 %This script identifies cases (for the human listener labelled data ONLY) where the annotations for vocs that were merged due to an intervening 0 IVI do not matcg. For eg, if two Adult 
 % vocs are merged into one but the annotations for the unmerged ones are T and U (instead of being T and T, or U and U). Another example would be two Infant vocs merged but the 
 % annotations for the unmerged vocs are X and C (instead of being X and X, or C and C). This doesn't pose an issue for adult vocs, because in the case where we do not consider 
@@ -15,12 +15,13 @@ clear; clc
 % here, since the goal was to remove the 0 Ivi cases, to fix the 'skew'/discontinuity in the data due to the presence of 0 Ivis otherwise. Also note that this is only a concern for the 
 % human-listener labelled data, since this fine-grained-level of annotations is only availble for the human-listener labelled data. 
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/HUMLabelData/A2_HUMLabelData_PostCleanUp/';
-MergedHpath = strcat(BasePath,'A9_NoAcoustics_0IviMerged_Hum/'); %Path to human-listener data, with 0 Ivis merged, and all adult vocs included
-MergedHpath_ChildDirANOnly = strcat(BasePath,'A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly'); %Path to human-listener data, 0 Ivis merged, and only infant-directed adult vocs included
-UnmergedHpath = strcat(BasePath,'A7_HlabelTS_Zscored/'); %Path to human-listener data before 0 Ivi Merging
+%Get paths
+[BasePath,~,~] = GetPathsForData();
+MergedHpath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A9_NoAcoustics_0IviMerged_Hum/'); %Path to human-listener data, 
+% with 0 Ivis merged, and all adult vocs included
+MergedHpath_ChildDirANOnly = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A11_NoAcoustics_0IviMerged_Hum_ChildDirANOnly'); %Path to human-listener data, 
+% 0 Ivis merged, and only infant-directed adult vocs included
+UnmergedHpath = strcat(BasePath,'HUMLabelData/A2_HUMLabelData_PostCleanUp/A7_HlabelTS_Zscored/'); %Path to human-listener data before 0 Ivi Merging
 
 %Get list of files
 cd(MergedHpath); MergedHfiles = dir('*NoAcoustics_0IviMerged_Hum.csv');

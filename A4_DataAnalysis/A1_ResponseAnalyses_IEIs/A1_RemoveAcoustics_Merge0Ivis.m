@@ -7,9 +7,8 @@ clear; clc
 % Also note that the numbers reported and saved here are the total number of merge events, where two vocs being merged is one event, regardless of whether more vocs are going to be merged
 % to get to the final merged voc. So, if 4 vocs are merged to get one voc, this would count as 3 merge events, for example.
 
-%-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-%PLEASE CHANGE PATHS AND STRINGS IN FUNCTION CALL APPROPRIATELY
-BasePath = '/Users/ritwikavps/Desktop/GoogleDriveFiles/research/IVFCRAndOtherWorkWithAnne/Pre_registration_followu/Data/';%This is the base path to the google drive folder that may undergo change
+%Get paths
+[BasePath,~,~] = GetPathsForData();
 %read in table with .its file details
 cd(strcat(BasePath,'MetadataFiles/'));
 opts = detectImportOptions('MergedTSAcousticsMetadata.csv'); %make sure to read in infant code as string
@@ -96,7 +95,4 @@ function [] = Save0IviMerged_NoAcousticsTabs(ZscorePath,DestinationPath,StringTo
         LabelMethod = 'LENA';
     end
     writetable(MergeDetailsTab,strcat(BasePath,'MetadataFiles/ZeroIviMergeDetailsTab_',LabelMethod,'.csv')) %save table
-    %----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    %I like to move this table to the folder MetaDataFiles (but I do that manually. PLEASE MAKE SURE to do this after running this script (or change paths in any future scripts accordingly).
-    %----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 end

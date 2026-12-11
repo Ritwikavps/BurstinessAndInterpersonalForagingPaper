@@ -21,7 +21,7 @@ function [CurrPrev2StepSizeTab] = RevFn_Get_CurrPrev2StSizeTab_IviOnly(ZscoreTab
 
 %get step size tab
 [DistTab] = GetStepSizeTab_IviOnly(ZscoreTab,SpkrType,OtherType,NAType,ResponseWindow);
-%variable names for DistTab are are [SectionNum, [response vars 0.5 to 10], InterVocIntVec]
+%variable names for DistTab are are [SectionNum, [response vars 0.5 to 10], InterVocInt]
 
 OpNumCols = numel(ResponseWindow) + 3; %Number of columns for output table
 for i = 1:numel(ResponseWindow) %go through response window vector and get response variable names for each response window value
