@@ -2,7 +2,7 @@ This directory contains all analysis code for results reported in the Burstiness
 
 `A1_RemoveAcoustics_Merge0Ivis.m` removes acoustics information from data used in these analyses (since we do not perform acoustics analyses in this work; however, the acoustics data is part of the data processing pipeline and is used in associated, ongoing work) and merges vocalisations of the same speaker label type separated by 0 s IEIs. Requires `MergeZeroIviVocsAndGetTSOnlyTab.m`.
 
-`A2_1_CtsOfMergedUnmatchedAnnots.m` computes the total number of instances where during the 0 s IEI merging, vocalisations with different annotation labels but the same speaker label were merged. This only applies to human listener-labelled data, is intended to only provide this information, and does not affect the analyses presented. 
+`A2_1_CtsOfMergedUnmatchedAnnots.m` computes the total number of instances where during the 0 s IEI merging, vocalisations with different annotation labels but the same speaker label were merged. This only applies to human listener-labelled data, is intended to only provide this information (printed to the console), and does not affect the analyses presented. 
 
 `A2_ComputeCurrPrevStSizeTab.m` generates tables with current and previous IEI data as well as response data (for response windows 0.5s to 10s) for all datasets analysed in the study. Each current IEI-previous IEI pair is also identified by infant ID and infant age. Requires `ComputeResponseVector.m`, `GetStepSizeTab_IviOnly.m`, `Get_CurrPrevStepSizeTab_IviOnly.m`, and `GetTabForLmer_CurrPrevStSize_IviOnly.m`.
 
