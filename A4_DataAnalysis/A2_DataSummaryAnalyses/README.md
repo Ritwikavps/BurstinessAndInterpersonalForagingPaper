@@ -10,12 +10,12 @@ This directory contains all code used to generate descriptive statistics and oth
 
 `A5_TotDurAndPropDurOfTotAudioForKeySegsTab.m` computes total audio duration (combined total duration of daylong recordings for LENA daylong data and combined total duration of 5-minute sections annotated for validation data), total combined duration of key segments, as well as total combined proportion of key segments with respect to total audio duration for all datasets. For LENA daylong data, the total combined duration and proportion of `SIL` (silence) segments are also computed. Finally, some of this information as well as summary statistics describing the variation of daylong recording durations are printed to console. 
 
-`A6_Num0IviMergesAndNumMergeChains.m` computes the total number of instances where *n* $\geq$ 2 vocalisations of the same type separated by 0 s IEIs are merged into one for key segments for all datasets. Generates supplementary figure S22.
+`A6_Num0IviMergesAndNumMergeChains.m` computes the total number of instances where *n* $\geq$ 2 vocalisations of the same type separated by 0 s IEIs are merged into one for key segments for all datasets. Generates supplementary figure S24.
 
-`A7_NumResponsesSummary.m` computes the number of various response types (yes, no, NA) for infant speech-related vocalisations (adult response) and adult vocalisations (infant speech-related response) for all datasets. Generates supplementary figures S27-S29. 
+`A7_NumResponsesSummary.m` computes the number of various response types (yes, no, NA) for infant speech-related vocalisations (adult response) and adult vocalisations (infant speech-related response) for all datasets. Generates supplementary figures S29-S31. 
 
 `A8_Rev_RecLvlBurstinessMeasureAndSummaryStats.m` computes the burstiness measure (_B_; Goh and Barabasi, 2008) at the recording-level for the LENA daylong data as well as validation data, for child speech-related (`CHNSP`; `ChSp` in the Burstiness paper), child non-speech related (`CHNNSP`; `ChNsp` in the Burstiness paper), and adult (`AN`; `Ad` in the Burstiness paper) utterances. Additionally, also computes the mean and standard deviation of the burstiness measure for the LENA daylong and validation datasets, grouped by infant age and speaker type (`CHNSP`, `CHNNSP`, `AN`). Requires `RevFn_GetIEI_BurstinessQt.m`. This script (and associated additional functions) were written in response to reviewer comments.
 
-There is one validation data file (`0014_000301`) that has one 3-minute section due to human error (see Section S3.1 in the supplementary info for the Burstiness paper). Both `A4_KeySegsVocNumVocDurSummaryTabsAllDataAndDataStuctForValData.m` and `A5_TotDurAndPropDurOfTotAudioForKeySegsTab.m` account for this when computing relevant totals. 
+There is one validation data file (`0014_000301`) that has one 3-minute section due to human error (see Section S4.1 in the supplementary info for the Burstiness paper). Both `A4_KeySegsVocNumVocDurSummaryTabsAllDataAndDataStuctForValData.m` and `A5_TotDurAndPropDurOfTotAudioForKeySegsTab.m` account for this when computing relevant totals. 
 
-For more specific details, please read comments about paths and other notes in the files before executing them.
+For more specific details, please read comments and other notes in the files before executing them.
